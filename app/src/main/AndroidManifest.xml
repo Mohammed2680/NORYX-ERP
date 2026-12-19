@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30"/>
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28"/>
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
+
+    <!-- بدون هذا، أندرويد 11+ (compileSdk/targetSdk 34 هنا) يحجب رؤية
+         تطبيقات أخرى افتراضياً (Package Visibility)، فتفشل محاولة فتح
+         واتساب/تيليجرام مباشرة عبر setPackage() بصمت حتى لو كانا
+         مثبَّتين فعلياً، ويسقط الكود دائماً لبديله (فتح المتصفح) دون أن
+         يظهر أي خطأ للمستخدم أو المطوّر. -->
+    <queries>
+        <package android:name="com.whatsapp"/>
+        <package android:name="org.telegram.messenger"/>
+    </queries>
+
+
+    <application
+        android:name=".DebtixApplication"
+        android:theme="@style/Theme.App"
+        android:label="@string/app_name"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@drawable/logo"
+        android:roundIcon="@drawable/logo">
+
+        <!-- All system notifications, including Firebase automatic notifications,
+             use the same application icon resource. Android may render small
+             status-bar icons as a monochrome mask by platform design. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/logo" />
+
+<activity android:name=".AddDebtActivity"/>
+        <activity android:name=".InvoiceActivity"/>
+
+        <activity android:name=".CustomersActivity"/>
+
+        <activity android:name=".AddCustomerActivity"/>
+
+        <activity android:name=".CustomerDetailsActivity"/>
+
+        <activity android:name=".AboutActivity" />
+        <activity android:name=".QrAccessActivity" />
+        <!-- Staged Native screen; not launcher until parity tests pass. -->
+        <activity android:name=".NativeLoginActivity" />
+        <activity android:name=".NativeDashboardActivity" />
+        <activity android:name=".NativeCustomersActivity" />
+        <activity android:name=".NativeCustomerDetailsActivity" />
+        <activity android:name=".NativeVerificationActivity" />
+        <activity android:name=".NativeInvoicesActivity" />
+        <activity android:name=".NativeInvoiceDetailsActivity" />
+        <activity android:name=".NativeDebtActivity" />
+        <activity android:name=".NativePaymentActivity" />
+        <activity android:name=".NativeReportsActivity" />
+        <activity android:name=".NativeSettingsActivity" />
+        <activity android:name=".NativeDevicesActivity" />
+        <activity android:name=".NativeOfflineAccessActivity" />
+        <activity android:name=".NativePaymentMethodsActivity" />
+        <activity android:name=".NativeBackupActivity" />
+        <activity android:name=".NativeRestoreActivity" />
+        <!-- Phase 2 Core Ledger Compose preview behind ComposeMigrationFlags; not launcher. -->
+        <activity
+            android:name=".coreledger.ui.CoreLedgerComposeActivity"
+            android:exported="false" />
+
+        <service
+            android:name=".DebtixFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".RealtimeSyncService"
+            android:exported="false"
+            android:stopWithTask="false" />
+
+        <receiver
+            android:name=".SyncBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".DebtNotificationScheduler$DebtNotificationReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
+            android:name=".AutoBackupReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".DailyUsageReminderReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="uiMode"
+            android:theme="@style/Theme.App.Launch">
+
+
+            <intent-filter>
+
+                <action android:name="android.intent.action.MAIN"/>
+
+                <category android:name="android.intent.category.LAUNCHER"/>
+
+            </intent-filter>
+
+
+        </activity>
+
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.debts.android.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
+
+        </provider>
+
+
+    </application>
+
+
+</manifest>

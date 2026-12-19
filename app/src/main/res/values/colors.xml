@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ألوان تطبيق ديوني -->
+    <color name="primary">#0B2A5B</color>
+    <color name="primary_dark">#071B3A</color>
+    <color name="accent">#8EF0B2</color>
+    <color name="splash_background">#04163F</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- لون خلفية أيقونة التطبيق -->
+    <color name="ic_launcher_background">#01195B</color>
+
+</resources>

@@ -1,0 +1,30 @@
+rules_version = '2';
+
+/*
+  ديوني - Firebase Storage Security Rules
+  =========================================
+  ملاحظة: هذا التطبيق لا يرفع أي ملفات فعلياً إلى Firebase Storage حالياً
+  (الصور/الشعارات/الأختام تُخزَّن كـ Data URL مباشرة داخل مستند الإعدادات
+  في Firestore/SQLite عبر fileToDataUrl في app.js). لكن firebase.js يُهيّئ
+  firebase.storage() تلقائياً إن كانت مكتبته محمّلة، لذا يبقى مشروع
+  Firebase الخاصة بك معرّضاً لقواعد Storage الافتراضية (التي تكون غالباً
+  "allow read, write: if true" في وضع الاختبار) حتى لو لم يستخدمها
+  التطبيق بعد. القواعد التالية تحظر كل شيء افتراضياً وتسمح فقط بمساحة
+  خاصة بكل مستخدم لصوره، تحسباً لاستخدام Storage مستقبلاً.
+
+  ⚠️ يجب نشرها فعلياً بنفس طريقة نشر firestore.rules (راجع التعليق في
+  ذلك الملف)، عبر: firebase deploy --only storage
+*/
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    match /users/{uid}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

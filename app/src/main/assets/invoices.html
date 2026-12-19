@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="js/i18n.js?v=20261126-currency-balance-label"></script><script src="js/legacy-en-extra.js"></script><script src="js/android-bridge.js"></script><script src="js/theme-bootstrap.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>الفاتورة - نوريكس</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B2A5B"><link rel="stylesheet" href="vendor/bootstrap.rtl.min.css"><link rel="stylesheet" href="css/style.css"><style>
+/* ============ الوضع الداكن ============ */
+:root {
+--inv-bg-light: #ffffff;
+--inv-card-bg-light: #ffffff;
+--inv-text-light: #1c2530;
+}
+html[data-theme="dark"] {
+--inv-bg: #0f1620;
+--inv-card-bg: #172230;
+--inv-text: #e8edf5;
+--inv-border: #2a3b50;
+--inv-muted: #93a3b8;
+color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+html:not([data-theme="light"]) {
+--inv-bg: #0f1620;
+--inv-card-bg: #172230;
+--inv-text: #e8edf5;
+--inv-border: #2a3b50;
+--inv-muted: #93a3b8;
+color-scheme: dark;
+}
+}
+html[data-theme="dark"] body,
+html:not([data-theme="light"]) body {
+background-color: var(--inv-bg, inherit);
+}
+html[data-theme="dark"] .invoice-card,
+html:not([data-theme="light"]) .invoice-card {
+background-color: var(--inv-card-bg, inherit);
+color: var(--inv-text, inherit);
+}
+html[data-theme="dark"] .invoice-card,
+html[data-theme="dark"] .invoice-card * ,
+html:not([data-theme="light"]) .invoice-card,
+html:not([data-theme="light"]) .invoice-card * {
+border-color: var(--inv-border, inherit);
+}
+html[data-theme="dark"] .text-muted-app,
+html:not([data-theme="light"]) .text-muted-app {
+color: var(--inv-muted, inherit) !important;
+}
+html[data-theme="dark"] .inv-table th,
+html:not([data-theme="light"]) .inv-table th {
+background-color: rgba(255,255,255,.06);
+}
+html[data-theme="dark"] .inv-total-box,
+html[data-theme="dark"] .inv-info-box,
+html[data-theme="dark"] .inv-notes-box,
+html[data-theme="dark"] .inv-payment-section,
+html:not([data-theme="light"]) .inv-total-box,
+html:not([data-theme="light"]) .inv-info-box,
+html:not([data-theme="light"]) .inv-notes-box,
+html:not([data-theme="light"]) .inv-payment-section {
+background-color: rgba(255,255,255,.04);
+}
+html[data-theme="dark"] .btn-app.btn-outline,
+html:not([data-theme="light"]) .btn-app.btn-outline {
+color: var(--inv-text, inherit);
+border-color: var(--inv-border, inherit);
+}
+/* ============ عناصر جديدة: توقيع محفوظ + نسخ بيانات السداد ============ */
+.inv-sign-box { position: relative; }
+#custSignImg {
+display: none;
+max-width: 140px;
+max-height: 60px;
+object-fit: contain;
+}
+.pm-detail {
+display: flex;
+align-items: center;
+gap: 6px;
+justify-content: space-between;
+}
+.pm-detail b {
+overflow-wrap: anywhere;
+word-break: break-all;
+}
+.pm-copy-btn {
+flex: 0 0 auto;
+border: none;
+background: transparent;
+color: var(--navy, #0B2A5B);
+cursor: pointer;
+font-size: .8rem;
+padding: 2px 4px;
+line-height: 1;
+}
+.pm-copy-btn:hover { opacity: .7; }
+/* ============ ملخص مستقل لكل عملة ============ */
+.inv-currency-summaries { display:flex; flex-direction:column; gap:10px; margin:12px 0; }
+.inv-currency-card { border:1px solid rgba(11,42,91,.16); border-radius:14px; padding:11px 12px; background:#fff; page-break-inside:avoid; }
+.inv-currency-card__head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid rgba(11,42,91,.12); }
+.inv-currency-card__title { color:var(--navy,#0B2A5B); font-weight:900; font-size:1rem; }
+.inv-currency-card__code { color:var(--text-muted,#6b7280); font-size:.76rem; font-weight:800; direction:ltr; }
+.inv-currency-card__row { display:flex; justify-content:space-between; gap:10px; padding:4px 0; font-size:.82rem; }
+.inv-currency-card__row b { direction:ltr; text-align:left; font-weight:800; }
+.inv-currency-card__row--final { margin-top:4px; padding-top:7px; border-top:1px solid rgba(11,42,91,.12); color:var(--red,#c0392b); font-size:.9rem; }
+.inv-currency-card__row--paid b { color:var(--green-darker,#157a45); }
+.inv-currency-card__row--added b { color:var(--navy,#0B2A5B); }
+html[data-theme="dark"] .inv-currency-card, html:not([data-theme="light"]) .inv-currency-card { background:rgba(255,255,255,.04); border-color:var(--inv-border,#2a3b50); }
+@media print { .inv-currency-card { background:transparent !important; border-color:#b8b8b8 !important; } .inv-currency-card__head, .inv-currency-card__row--final { border-color:#c8c8c8 !important; } }
+/* ============ ضبط عام لمنع تجاوز حدود الحاوية على أي مقاس ============ */
+.invoice-card, .invoice-card * {
+max-width: 100%;
+box-sizing: border-box;
+}
+.invoice-card img { max-width: 100%; height: auto; }
+.inv-table { width: 100%; table-layout: fixed; }
+.inv-table td, .inv-table th {
+overflow-wrap: anywhere;
+word-break: break-word;
+}
+/* ============ قواعد الطباعة لكل مقاس ============ */
+@media print {
+body * { visibility: visible; }
+.no-print, .no-print * { display: none !important; }
+html, body {
+background: #fff !important;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+/* عند الطباعة نلتزم دائمًا بألوان فاتحة وواضحة لضمان جودة الطباعة الحرارية والورقية */
+.invoice-card, .invoice-card * {
+color: #1c2530 !important;
+background-color: transparent !important;
+}
+.invoice-wrap {
+width: 100% !important;
+margin: 0 !important;
+padding: 0 !important;
+}
+.invoice-card {
+box-shadow: none !important;
+border: none !important;
+margin: 0 auto !important;
+max-width: 100% !important;
+overflow: hidden;
+}
+/* حراري 58مم */
+.invoice-wrap.paper-58 {
+width: 58mm;
+}
+.invoice-wrap.paper-58 .invoice-card {
+width: 58mm;
+padding: 2mm 3mm;
+font-size: 10px;
+}
+.invoice-wrap.paper-58 .inv-table,
+.invoice-wrap.paper-58 .pm-qr,
+.invoice-wrap.paper-58 #qrCanvasWrap img,
+.invoice-wrap.paper-58 #qrCanvasWrap canvas {
+max-width: 100%;
+}
+/* ملاحظة: حجم صفحة الطباعة الفعلي (@page) يُضبط ديناميكيًا من invoices.js
+عبر <style id="dynamicPageSize"> حسب المقاس المختار، لأن @page المسمّى
+هنا لا يُطبَّق تلقائيًا بدون ربطه بعنصر عبر خاصية page:. */
+/* حراري 80مم */
+.invoice-wrap.paper-80 {
+width: 80mm;
+}
+.invoice-wrap.paper-80 .invoice-card {
+width: 80mm;
+padding: 3mm 4mm;
+font-size: 11px;
+}
+/* A5 */
+.invoice-wrap.paper-a5 {
+width: 148mm;
+}
+.invoice-wrap.paper-a5 .invoice-card {
+width: 148mm;
+min-height: 210mm;
+padding: 8mm 10mm;
+font-size: 12px;
+}
+/* A4 */
+.invoice-wrap.paper-a4 {
+width: 210mm;
+}
+.invoice-wrap.paper-a4 .invoice-card {
+width: 210mm;
+min-height: 297mm;
+padding: 14mm 16mm;
+font-size: 13px;
+}
+/* fallback افتراضي فقط قبل أن يحقن JS الحجم الصحيح (نادرًا ما يُستخدم) */
+@page { margin: 0; }
+}
+/* ============ ضبط الشاشة لكل مقاس (خارج الطباعة) لمعاينة أقرب للنتيجة النهائية ============ */
+.invoice-wrap.paper-58 .invoice-card { max-width: 260px; margin-inline: auto; }
+.invoice-wrap.paper-80 .invoice-card { max-width: 340px; margin-inline: auto; }
+.invoice-wrap.paper-a5 .invoice-card { max-width: 480px; margin-inline: auto; }
+.invoice-wrap.paper-a4 .invoice-card { max-width: 620px; margin-inline: auto; }
+</style><link rel="stylesheet" href="css/date-format.css?v=20261012-native-date"></head><body><div class="invoice-wrap"><div class="invoice-top no-print"><div class="icon-btn" onclick="window.print()" title="طباعة"><i class="fa-solid fa-print"></i></div><div style="font-weight:800;" id="invTopTitle">فاتورة الدين</div><a class="icon-btn" href="javascript:history.back()"><i class="fa-solid fa-arrow-right"></i></a></div><div class="paper-size-bar no-print" id="paperSizeBar"><span class="text-muted-app" style="font-size:.78rem;" data-i18n="invoice.paperSize">مقاس الطباعة:</span><div class="chip-row" style="flex:1;"><div class="chip" data-size="58" data-i18n="invoice.thermal58">حراري 58مم</div><div class="chip" data-size="80" data-i18n="invoice.thermal80">حراري 80مم</div><div class="chip" data-size="A4">A4</div><div class="chip" data-size="A5">A5</div></div></div><div class="invoice-card" id="invoiceCard"><div class="invoice-logo" id="invoiceLogoWrap"><i class="fa-solid fa-shield-halved"></i></div><h3 id="shopNameInv">نوريكس</h3><div class="inv-sub" id="shopAddrInv">—</div><div class="inv-sub" id="shopPhoneInv">—</div><div class="inv-info-box" id="invInfoBox"><div class="inv-info-row"><span data-i18n="invoice.invoiceType">نوع الفاتورة</span><b id="invType" class="inv-type-badge">—</b></div><div class="inv-info-row"><span data-i18n="invoice.invoiceNumber">رقم الفاتورة</span><b id="invNumber">RCV-0000-000#</b></div><div class="inv-info-row"><span data-i18n="invoice.date">التاريخ</span><b id="invDate">—</b></div><div class="inv-info-row"><span data-i18n="invoice.time">الوقت</span><b id="invTime">—</b></div><div class="inv-info-row" id="invEmployeeRow"><span data-i18n="invoice.issuedBy">أصدرها</span><b id="invEmployee">—</b></div><div class="inv-info-row" id="invDueRow" style="display:none;"><span data-i18n="invoice.dueDate">تاريخ موعد السداد</span><b id="invDueDate">—</b></div><div class="inv-info-row" style="margin-bottom:0;"><span data-i18n="invoice.debtStatus">حالة الدين</span><span id="invDebtStatus" class="debt-status-pill">—</span></div></div><div class="inv-debt-notice no-empty" id="invDebtNotice"></div><hr class="inv-divider"><div class="inv-row"><span data-i18n="invoice.customerName">اسم العميل</span><b id="invCustName">—</b></div><div class="inv-row" id="invCustPhoneRow"><span data-i18n="invoice.phoneNumber">رقم الهاتف</span><b id="invCustPhone">—</b></div><hr class="inv-divider"><table class="inv-table"><thead><tr><th data-i18n="invoice.description">الوصف</th><th data-i18n="invoice.quantity">الكمية</th><th data-i18n="invoice.amount">المبلغ</th></tr></thead><tbody id="invItemsBody"></tbody></table><div id="invCurrencySummaries" class="inv-currency-summaries" aria-label="ملخص الحساب حسب العملة"></div><div class="inv-total-box" id="invLegacyTotalBox" style="display:none;"><div class="inv-row"><span data-i18n="invoice.prevBalance">رصيد سابق للعميل</span><b id="invPrevBalance">0 ر.ي</b></div><div class="inv-row" id="invNewTotalRow"><span data-i18n="invoice.invoiceTotal">إجمالي الفاتورة</span><b id="invNewTotal">0 ر.ي</b></div><div class="inv-row" id="invDiscountRow"><span data-i18n="invoice.totalDiscount">إجمالي الخصم</span><b id="invDiscount" style="color:var(--red)">0 ر.ي</b></div><div class="inv-row" id="invPaidRow"><span data-i18n="invoice.amountPaid">المبلغ المدفوع</span><b id="invPaid" style="color:var(--green-darker)">0 ر.ي</b></div><div class="inv-row" id="invRemainingDebtRow"><span data-i18n="invoice.remainingDebt">المبلغ المتبقي (الدين)</span><b id="invRemainingRow" style="color:var(--red)">0 ر.ي</b></div><div class="inv-row" id="invGrandTotalRow" style="margin-bottom:0;"><span data-i18n="invoice.balanceAfter">الرصيد الحالي بعد الفاتورة</span><b id="invGrandTotal" style="font-size:1.05rem;">0 ر.ي</b></div></div><div class="inv-remain"><div class="inv-qr" id="qrCanvasWrap"></div><div style="text-align:left;"><div class="text-muted-app" style="font-size:.8rem;" data-i18n="invoice.remainingToCollect">رصيد العميل حسب العملة</div><div style="font-weight:800;color:var(--red);font-size:1.1rem;" id="invRemaining" class="invoice-balance-stack">0 ر.ي</div></div></div><div class="inv-notes-box" id="invNotesBox" style="display:none;"><div class="text-muted-app" style="font-size:.78rem;margin-bottom:4px;"><i class="fa-regular fa-note-sticky"></i><span data-i18n="invoice.invoiceNotes">ملاحظات خاصة بالفاتورة</span></div><div id="invNotesText" style="font-size:.85rem;"></div></div><div class="inv-payment-section" id="invPaymentSection"><div class="inv-payment-title" data-i18n="invoice.paymentMethods">طرق السداد</div><div class="inv-payment-methods" id="invPaymentMethods"></div><div class="inv-payment-note" id="invPaymentNote"></div></div><div class="inv-sign-row" id="invSignRow" style="display:none;"><div class="inv-sign-box"><div class="text-muted-app" style="font-size:.72rem;">توقيع العميل</div><canvas id="custSignCanvas" width="140" height="60"></canvas><img id="custSignImg" alt="توقيع العميل"></div><div class="inv-sign-box" id="invStampBox" style="display:none;"><div class="text-muted-app" style="font-size:.72rem;" data-i18n="invoice.stampSignature">ختم / توقيع المسؤول</div><img id="invStampImg" alt="ختم" style="max-height:60px;max-width:140px;"></div></div><div class="no-print" id="signClearWrap" style="display:none;text-align:center;margin-top:4px;"><a href="#" onclick="clearSignature();return false;" style="font-size:.75rem;color:var(--text-muted);"><i class="fa-solid fa-eraser"></i><span data-i18n="invoice.clearSignature">مسح التوقيع</span></a></div><div class="inv-thanks" id="invThanks">شكرًا لتعاملكم معنا، نأمل مراجعة الحساب باستمرار.</div><div style="text-align:center;margin-top:10px;" id="barcodeWrap"></div><div class="inv-verify no-empty" id="invVerifyText" style="text-align:center;font-size:.68rem;color:var(--text-muted);margin-top:6px;"></div></div><div class="inv-actions no-print"><div class="inv-action-grid"><button class="btn-app btn-navy" onclick="downloadPdf()"><i class="fa-solid fa-file-pdf"></i> PDF</button><button class="btn-app btn-outline" onclick="downloadWord()"><i class="fa-solid fa-file-word"></i> Word</button><button class="btn-app btn-outline" onclick="downloadPng()"><i class="fa-solid fa-file-image"></i><span data-i18n="invoice.pngImage">صورة PNG</span></button></div><div class="inv-action-grid" style="margin-top:10px;"><button class="btn-app btn-outline" onclick="window.print()"><i class="fa-solid fa-print"></i><span data-i18n="invoice.print">طباعة</span></button><button class="btn-app btn-light" onclick="shareWhatsapp()"><i class="fa-brands fa-whatsapp"></i><span data-i18n="invoice.whatsapp">واتساب</span></button><button class="btn-app btn-light" onclick="shareTelegram()"><i class="fa-brands fa-telegram"></i><span data-i18n="invoice.telegram">تيليجرام</span></button><button class="btn-app btn-light" onclick="shareEmail()"><i class="fa-regular fa-envelope"></i><span data-i18n="invoice.email">إيميل</span></button></div></div></div><script src="vendor/sweetalert2.all.min.js"></script><script src="vendor/qrcode.min.js"></script><script src="vendor/JsBarcode.all.min.js"></script><script src="vendor/html2canvas.min.js"></script><script src="vendor/jspdf.umd.min.js"></script><script src="js/app.js?v=20261129-display-format-v5-amount-first-time-meridiem"></script><script src="js/input-protection.js?v=20261213-file-input-guard-v1"></script><script src="js/daily-usage.js"></script><script src="js/android-navigation.js"></script><script src="js/icons.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-auth-compat.js"></script><script src="vendor/firebase-firestore-compat.js"></script><script src="js/firebase.js"></script><script src="js/sync.js"></script><script src="js/devices.js?v=20261027-new-user-welcome-2"></script><script src="js/invoices.js?v=20261129-strict-customer-invoice-v1"></script><script src="js/print-service.js?v=20261129-voucher-preview-webview-v2"></script><script src="js/customer-fields.js"></script><script src="js/date-format.js?v=20261129-date-display-v1"></script></body></html>

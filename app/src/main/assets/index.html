@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="js/i18n.js"></script><script src="js/legacy-en-extra.js"></script><script src="js/android-bridge.js"></script><script src="js/theme-bootstrap.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>نوريكس</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B2A5B"><link rel="stylesheet" href="css/style.css"><style>
+.splash{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#0B2A5B,#071c40);color:#fff;}
+.splash img{width:88px;height:88px;object-fit:contain;animation:splashPulse 1.6s ease-in-out infinite;}
+.splash h1{font-weight:800;font-size:1.4rem;margin:14px 0 0;}
+.spinner{margin-top:22px;width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#8EF0B2;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes splashPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.08);opacity:.85;}}
+</style><link rel="stylesheet" href="css/date-format.css?v=20261012-native-date"></head><body><div class="splash"><img src="images/logo.png" alt="نوريكس"><h1>نوريكس</h1><div class="spinner"></div></div><script src="js/app.js?v=20261129-display-format-v5-amount-first-time-meridiem"></script><script src="js/input-protection.js?v=20261213-file-input-guard-v1"></script><script src="js/daily-usage.js"></script><script src="js/android-navigation.js"></script><script src="js/icons.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-auth-compat.js"></script><script src="js/firebase.js"></script><script>
+/* نتحقق من جلسة Firebase الفعلية قبل التوجيه، وليس فقط من علامة
+محلية قد تكون قديمة أو غير صحيحة (مطلوب أمنياً: لا نعتبر
+المستخدم مسجّلاً دخوله لمجرد وجود بيانات محلية). إن تعذّر تحميل
+Firebase (لا اتصال إنترنت مثلاً) نستخدم العلامة المحلية كحل
+احتياطي بعد مهلة قصيرة، بدل تعليق الشاشة للأبد.
+الحد الأدنى 600ms أصلاً كان لأجل ظهور شعار الـ Splash فعلياً بدل
+الوميض السريع. */
+let decided = false;
+const requestedRoute = new URLSearchParams(location.search).get("restore") || "";
+const allowedRoutes = new Set([
+"dashboard.html", "customers.html", "customer.html", "new-debt.html",
+"payment.html", "reports.html", "settings.html", "settings-invoice.html",
+"settings-printing.html", "settings-payment-methods.html", "finance.html", "finance-income.html",
+"finance-expenses.html", "finance-savings.html", "finance-ledger.html",
+"invoices.html", "notifications.html", "settings-devices.html", "about.html"
+]);
+const safeRestoredRoute = (() => {
+const page = requestedRoute.split("?")[0];
+return allowedRoutes.has(page) ? requestedRoute : "dashboard.html";
+})();
+function goTo(loggedIn){
+if(decided) return;
+decided = true;
+if (loggedIn) {
+try {
+const user = window.fbAuth && window.fbAuth.currentUser;
+if (user && user.uid) {
+Auth.login(user.email || "");
+if (window.Android && typeof window.Android.setCurrentUser === "function") {
+window.Android.setCurrentUser(user.uid);
+}
+}
+} catch (e) {}
+location.replace(safeRestoredRoute);
+} else {
+location.replace("login.html");
+}
+}
+const authCheck = new Promise((resolve) => {
+if(window.__FIREBASE_READY__ && window.fbAuth){
+const unsub = fbAuth.onAuthStateChanged((user) => {
+unsub();
+resolve(!!user);
+});
+} else {
+// Firebase لم يتهيأ؛ لا نعتبر العلامة المحلية دليلاً على جلسة
+// صالحة. مسار الدخول بدون إنترنت الآمن يُعالَج Native قبل هذه
+// الصفحة، وإلا نعرض Login بدلاً من فتح التطبيق بلا تحقق.
+resolve(false);
+}
+});
+authCheck.then((loggedIn) => goTo(loggedIn));
+// مهلة أمان قصوى: عند عدم استقرار Firebase نعود إلى Login، ولا
+// نستخدم علامة localStorage القديمة كبديل عن جلسة Firebase صالحة.
+setTimeout(() => goTo(false), 5000);
+</script><script src="js/date-format.js?v=20261129-date-display-v1"></script></body></html>

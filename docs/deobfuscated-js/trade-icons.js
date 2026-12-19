@@ -1,0 +1,3 @@
+(window.TRADE_ICONS= {
+  'trade':'icons/svg/trade-store.svg', 'suppliers':'icons/svg/trade-suppliers.svg', 'inventory':'icons/svg/trade-inventory.svg', 'invoices':"icons/svg/trade-invoices.svg", 'sales':"icons/svg/trade-sales.svg", 'purchases':'icons/svg/trade-purchases.svg', 'reports':"icons/svg/trade-reports.svg", 'png':"icons/svg/file-image.svg", 'excel':'icons/svg/file-excel-solid-full.svg'
+}, window.tradeIcon=(_0x2a6265, _0x4248d4='')=>"<img class=\"trade-local-icon\" src=\""+(window.TRADE_ICONS[_0x2a6265]||window.TRADE_ICONS["invoices"])+'\x22\x20alt=\x22'+_0x4248d4+"\" aria-hidden=\"true\">");

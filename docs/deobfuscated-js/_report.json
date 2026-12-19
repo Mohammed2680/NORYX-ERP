@@ -1,0 +1,479 @@
+{
+  "ok": 56,
+  "plain": 3,
+  "failed": 0,
+  "files": [
+    {
+      "file": "about.js",
+      "status": "deobfuscated",
+      "replaced": 67,
+      "arrLen": 40,
+      "aliases": 8,
+      "outBytes": 2313
+    },
+    {
+      "file": "account-deletion.js",
+      "status": "deobfuscated",
+      "replaced": 102,
+      "arrLen": 77,
+      "aliases": 10,
+      "outBytes": 5642
+    },
+    {
+      "file": "activity-name.js",
+      "status": "deobfuscated",
+      "replaced": 149,
+      "arrLen": 94,
+      "aliases": 19,
+      "outBytes": 9278
+    },
+    {
+      "file": "android-bridge.js",
+      "status": "deobfuscated",
+      "replaced": 65,
+      "arrLen": 42,
+      "aliases": 13,
+      "outBytes": 3124
+    },
+    {
+      "file": "android-navigation.js",
+      "status": "deobfuscated",
+      "replaced": 73,
+      "arrLen": 67,
+      "aliases": 15,
+      "outBytes": 4080
+    },
+    {
+      "file": "app.js",
+      "status": "deobfuscated",
+      "replaced": 1184,
+      "arrLen": 614,
+      "aliases": 148,
+      "outBytes": 61161
+    },
+    {
+      "file": "auth.js",
+      "status": "deobfuscated",
+      "replaced": 596,
+      "arrLen": 272,
+      "aliases": 34,
+      "outBytes": 28945
+    },
+    {
+      "file": "company-report-export-fix.js",
+      "status": "plain",
+      "replaced": 0,
+      "arrLen": 0,
+      "aliases": 0,
+      "outBytes": 10301
+    },
+    {
+      "file": "company-statement-fix.js",
+      "status": "plain",
+      "replaced": 0,
+      "arrLen": 0,
+      "aliases": 0,
+      "outBytes": 15919
+    },
+    {
+      "file": "contact-picker.js",
+      "status": "deobfuscated",
+      "replaced": 162,
+      "arrLen": 101,
+      "aliases": 21,
+      "outBytes": 6751
+    },
+    {
+      "file": "countries.js",
+      "status": "deobfuscated",
+      "replaced": 195,
+      "arrLen": 171,
+      "aliases": 5,
+      "outBytes": 7234
+    },
+    {
+      "file": "currency-carousel-gesture.js",
+      "status": "deobfuscated",
+      "replaced": 56,
+      "arrLen": 38,
+      "aliases": 12,
+      "outBytes": 3112
+    },
+    {
+      "file": "customer-fields.js",
+      "status": "deobfuscated",
+      "replaced": 57,
+      "arrLen": 44,
+      "aliases": 4,
+      "outBytes": 2788
+    },
+    {
+      "file": "customer-filter-bootstrap.js",
+      "status": "deobfuscated",
+      "replaced": 11,
+      "arrLen": 20,
+      "aliases": 3,
+      "outBytes": 399
+    },
+    {
+      "file": "customer-invoice.js",
+      "status": "deobfuscated",
+      "replaced": 36,
+      "arrLen": 41,
+      "aliases": 8,
+      "outBytes": 2236
+    },
+    {
+      "file": "customer-profile.js",
+      "status": "deobfuscated",
+      "replaced": 1289,
+      "arrLen": 637,
+      "aliases": 122,
+      "outBytes": 63506
+    },
+    {
+      "file": "customer-statement-fix.js",
+      "status": "plain",
+      "replaced": 0,
+      "arrLen": 0,
+      "aliases": 0,
+      "outBytes": 14517
+    },
+    {
+      "file": "customers.js",
+      "status": "deobfuscated",
+      "replaced": 362,
+      "arrLen": 207,
+      "aliases": 46,
+      "outBytes": 21698
+    },
+    {
+      "file": "daily-reminder-settings.js",
+      "status": "deobfuscated",
+      "replaced": 31,
+      "arrLen": 33,
+      "aliases": 5,
+      "outBytes": 1604
+    },
+    {
+      "file": "daily-usage.js",
+      "status": "deobfuscated",
+      "replaced": 12,
+      "arrLen": 19,
+      "aliases": 3,
+      "outBytes": 528
+    },
+    {
+      "file": "dashboard-currency-carousel.js",
+      "status": "deobfuscated",
+      "replaced": 95,
+      "arrLen": 73,
+      "aliases": 18,
+      "outBytes": 5823
+    },
+    {
+      "file": "date-format.js",
+      "status": "deobfuscated",
+      "replaced": 63,
+      "arrLen": 57,
+      "aliases": 12,
+      "outBytes": 2787
+    },
+    {
+      "file": "debt-attachment.js",
+      "status": "deobfuscated",
+      "replaced": 129,
+      "arrLen": 87,
+      "aliases": 13,
+      "outBytes": 5549
+    },
+    {
+      "file": "debts.js",
+      "status": "deobfuscated",
+      "replaced": 682,
+      "arrLen": 316,
+      "aliases": 62,
+      "outBytes": 34656
+    },
+    {
+      "file": "devices.js",
+      "status": "deobfuscated",
+      "replaced": 139,
+      "arrLen": 74,
+      "aliases": 19,
+      "outBytes": 6497
+    },
+    {
+      "file": "email-verification.js",
+      "status": "deobfuscated",
+      "replaced": 185,
+      "arrLen": 122,
+      "aliases": 19,
+      "outBytes": 15876
+    },
+    {
+      "file": "finance.js",
+      "status": "deobfuscated",
+      "replaced": 356,
+      "arrLen": 178,
+      "aliases": 40,
+      "outBytes": 17989
+    },
+    {
+      "file": "firebase.js",
+      "status": "deobfuscated",
+      "replaced": 72,
+      "arrLen": 54,
+      "aliases": 10,
+      "outBytes": 3258
+    },
+    {
+      "file": "i18n.js",
+      "status": "deobfuscated",
+      "replaced": 829,
+      "arrLen": 705,
+      "aliases": 22,
+      "outBytes": 49086
+    },
+    {
+      "file": "icons.js",
+      "status": "deobfuscated",
+      "replaced": 238,
+      "arrLen": 214,
+      "aliases": 6,
+      "outBytes": 91307
+    },
+    {
+      "file": "input-protection.js",
+      "status": "deobfuscated",
+      "replaced": 211,
+      "arrLen": 85,
+      "aliases": 24,
+      "outBytes": 11318
+    },
+    {
+      "file": "inventory-ledger.js",
+      "status": "deobfuscated",
+      "replaced": 189,
+      "arrLen": 72,
+      "aliases": 11,
+      "outBytes": 11154
+    },
+    {
+      "file": "invoices.js",
+      "status": "deobfuscated",
+      "replaced": 781,
+      "arrLen": 421,
+      "aliases": 57,
+      "outBytes": 40161
+    },
+    {
+      "file": "legacy-en-extra.js",
+      "status": "deobfuscated",
+      "replaced": 371,
+      "arrLen": 347,
+      "aliases": 11,
+      "outBytes": 23280
+    },
+    {
+      "file": "multi-currency-debt-carousel.js",
+      "status": "deobfuscated",
+      "replaced": 166,
+      "arrLen": 101,
+      "aliases": 25,
+      "outBytes": 8799
+    },
+    {
+      "file": "offline-auth.js",
+      "status": "deobfuscated",
+      "replaced": 71,
+      "arrLen": 58,
+      "aliases": 10,
+      "outBytes": 3378
+    },
+    {
+      "file": "password-change.js",
+      "status": "deobfuscated",
+      "replaced": 143,
+      "arrLen": 102,
+      "aliases": 14,
+      "outBytes": 6766
+    },
+    {
+      "file": "payments.js",
+      "status": "deobfuscated",
+      "replaced": 92,
+      "arrLen": 70,
+      "aliases": 13,
+      "outBytes": 4976
+    },
+    {
+      "file": "pdf-template.js",
+      "status": "deobfuscated",
+      "replaced": 141,
+      "arrLen": 114,
+      "aliases": 17,
+      "outBytes": 7510
+    },
+    {
+      "file": "print-service.js",
+      "status": "deobfuscated",
+      "replaced": 795,
+      "arrLen": 335,
+      "aliases": 64,
+      "outBytes": 43360
+    },
+    {
+      "file": "reports.js",
+      "status": "deobfuscated",
+      "replaced": 260,
+      "arrLen": 153,
+      "aliases": 28,
+      "outBytes": 13168
+    },
+    {
+      "file": "settings-invoice.js",
+      "status": "deobfuscated",
+      "replaced": 111,
+      "arrLen": 62,
+      "aliases": 9,
+      "outBytes": 4035
+    },
+    {
+      "file": "settings-payment-methods.js",
+      "status": "deobfuscated",
+      "replaced": 215,
+      "arrLen": 132,
+      "aliases": 21,
+      "outBytes": 9147
+    },
+    {
+      "file": "settings-printing.js",
+      "status": "deobfuscated",
+      "replaced": 56,
+      "arrLen": 46,
+      "aliases": 7,
+      "outBytes": 2710
+    },
+    {
+      "file": "settings.js",
+      "status": "deobfuscated",
+      "replaced": 304,
+      "arrLen": 181,
+      "aliases": 45,
+      "outBytes": 14571
+    },
+    {
+      "file": "sync.js",
+      "status": "deobfuscated",
+      "replaced": 246,
+      "arrLen": 114,
+      "aliases": 14,
+      "outBytes": 11305
+    },
+    {
+      "file": "sync_logic_test.js",
+      "status": "deobfuscated",
+      "replaced": 27,
+      "arrLen": 34,
+      "aliases": 5,
+      "outBytes": 1883
+    },
+    {
+      "file": "sync_logic_test_v2.js",
+      "status": "deobfuscated",
+      "replaced": 37,
+      "arrLen": 41,
+      "aliases": 4,
+      "outBytes": 2042
+    },
+    {
+      "file": "theme-bootstrap.js",
+      "status": "deobfuscated",
+      "replaced": 39,
+      "arrLen": 31,
+      "aliases": 4,
+      "outBytes": 1157
+    },
+    {
+      "file": "thermal-trade-receipt.js",
+      "status": "deobfuscated",
+      "replaced": 384,
+      "arrLen": 244,
+      "aliases": 36,
+      "outBytes": 22484
+    },
+    {
+      "file": "trade-company.js",
+      "status": "deobfuscated",
+      "replaced": 1276,
+      "arrLen": 511,
+      "aliases": 76,
+      "outBytes": 69803
+    },
+    {
+      "file": "trade-icons.js",
+      "status": "deobfuscated",
+      "replaced": 10,
+      "arrLen": 17,
+      "aliases": 2,
+      "outBytes": 608
+    },
+    {
+      "file": "trade-modal.js",
+      "status": "deobfuscated",
+      "replaced": 57,
+      "arrLen": 42,
+      "aliases": 14,
+      "outBytes": 3400
+    },
+    {
+      "file": "trade-portal.js",
+      "status": "deobfuscated",
+      "replaced": 104,
+      "arrLen": 87,
+      "aliases": 13,
+      "outBytes": 5568
+    },
+    {
+      "file": "trade-returns.js",
+      "status": "deobfuscated",
+      "replaced": 632,
+      "arrLen": 262,
+      "aliases": 41,
+      "outBytes": 32118
+    },
+    {
+      "file": "trade-sales-model.js",
+      "status": "deobfuscated",
+      "replaced": 59,
+      "arrLen": 41,
+      "aliases": 7,
+      "outBytes": 4090
+    },
+    {
+      "file": "trade-supplier-ledger.js",
+      "status": "deobfuscated",
+      "replaced": 380,
+      "arrLen": 192,
+      "aliases": 21,
+      "outBytes": 15679
+    },
+    {
+      "file": "trade.js",
+      "status": "deobfuscated",
+      "replaced": 2411,
+      "arrLen": 885,
+      "aliases": 130,
+      "outBytes": 112276
+    },
+    {
+      "file": "xlsx-writer.js",
+      "status": "deobfuscated",
+      "replaced": 78,
+      "arrLen": 48,
+      "aliases": 18,
+      "outBytes": 7174
+    }
+  ]
+}

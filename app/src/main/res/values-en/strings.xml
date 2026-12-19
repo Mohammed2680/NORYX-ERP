@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noryx</string>
+    <string name="hello_world">Noryx</string>
+    <string name="debtix_web_login_url">https://debtix.mtaltawaf.com/login</string>
+    <string name="qr_access_title">Use Noryx on Another Device</string>
+    <string name="qr_access_description">Scan the QR code with your device camera to open Noryx.</string>
+    <string name="qr_access_supporting">After scanning, the login page will open so you can confirm your account.</string>
+    <string name="qr_access_close">Close</string>
+    <string name="qr_access_content_description">QR code to open Noryx on another device</string>
+    <string name="contact_picker_choose_number">Choose a phone number</string>
+    <string name="update_title">Updating Noryx</string>
+    <string name="update_available_title">A new update is available</string>
+    <string name="update_available_message">A newer version of Noryx is available.</string>
+    <string name="update_now">Update now</string>
+    <string name="update_later">Later</string>
+    <string name="update_preparing">Preparing the update</string>
+    <string name="update_downloading">Downloading the update</string>
+    <string name="update_downloaded_title">Update download complete</string>
+    <string name="update_downloaded_message">The update is ready to install.</string>
+    <string name="update_ready_to_install">You can complete the installation now.</string>
+    <string name="update_complete">Complete update</string>
+    <string name="update_installing">Installing the update</string>
+    <string name="update_failed">The update could not be completed. You can try again.</string>
+    <string name="update_cancelled">The update was cancelled. You can try again.</string>
+    <string name="update_retry">Try again</string>
+    <string name="update_open_play">Open Google Play</string>
+    <string name="update_flexible_unavailable">In-app update is unavailable for this release. Open the official Google Play page.</string>
+    <string name="update_progress_unavailable">Downloading — progress is not currently available from Google Play.</string>
+    <string name="update_download_size">%3$d%% — %1$s of %2$s</string>
+    <string name="update_restart">Restart app</string>
+</resources>

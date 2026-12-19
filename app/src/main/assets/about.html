@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="js/i18n.js"></script><script src="js/legacy-en-extra.js"></script><script src="js/android-bridge.js"></script><script src="js/theme-bootstrap.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>حول التطبيق - نوريكس</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B2A5B"><link rel="stylesheet" href="vendor/bootstrap.rtl.min.css"><link rel="stylesheet" href="css/style.css"><style>
+/* ============ صفحة "حول التطبيق" - تصميم جديد ============
+يعتمد بالكامل على متغيرات الألوان والهوية البصرية الموجودة أصلاً في
+css/style.css (نفس var(--navy), var(--green), إلخ)، ويرث دعم الوضع
+الليلي/الفاتح تلقائياً عبر applyTheme() في app.js دون أي كود إضافي،
+تماماً كباقي صفحات التطبيق. لا ألوان جديدة أو عشوائية هنا. */
+.about-hero{
+text-align:center;
+padding:34px 20px 26px;
+border-radius:var(--radius-lg);
+background:linear-gradient(135deg,var(--navy) 0%, var(--navy-dark) 100%);
+box-shadow:var(--shadow);
+margin-bottom:20px;
+position:relative;
+overflow:hidden;
+}
+.about-hero::before{
+content:"";
+position:absolute; inset:0;
+background:
+radial-gradient(circle at 15% 20%, rgba(142,240,178,.16), transparent 45%),
+radial-gradient(circle at 85% 85%, rgba(142,240,178,.12), transparent 40%);
+pointer-events:none;
+}
+.about-logo{
+width:92px;height:92px;border-radius:26px;background:#fff;
+display:flex;align-items:center;justify-content:center;
+margin:0 auto 16px;box-shadow:0 12px 28px rgba(0,0,0,.25);
+position:relative; z-index:1;
+}
+.about-logo img{
+width:82%;
+height:82%;
+object-fit:contain;
+}
+.about-hero h1{
+color:#fff;font-weight:800;font-size:1.5rem;margin:0;position:relative;z-index:1;
+}
+.about-hero .about-eng{
+color:var(--green);font-weight:700;font-size:.95rem;letter-spacing:.5px;
+margin-top:2px;position:relative;z-index:1;
+}
+.about-version-badge{
+display:inline-flex;align-items:center;gap:6px;
+margin-top:14px;padding:6px 16px;border-radius:var(--radius-pill);
+background:rgba(255,255,255,.12);border:1px solid rgba(142,240,178,.35);
+color:var(--green);font-size:.8rem;font-weight:700;position:relative;z-index:1;
+}
+.about-card{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+box-shadow:var(--shadow-sm);padding:18px;margin-bottom:16px;
+}
+.about-card h3{
+font-size:.85rem;color:var(--text-muted);font-weight:700;margin:0 0 12px;
+}
+.about-desc{
+font-size:.9rem;line-height:1.9;color:var(--text);
+}
+.about-link-row{
+display:flex;align-items:center;gap:12px;
+padding:14px 4px;cursor:pointer;
+border-top:1px solid var(--border);
+}
+.about-link-row:first-of-type{border-top:none;padding-top:2px;}
+.about-link-icon{
+width:40px;height:40px;border-radius:12px;background:var(--blue-bg);color:var(--navy);
+display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:1.05rem;
+}
+[data-theme="dark"] .about-link-icon{color:#cfe0ff;}
+.about-link-row .alr-text{flex:1;}
+.about-link-row .alr-title{font-weight:700;font-size:.9rem;}
+.about-link-row .alr-sub{font-size:.75rem;color:var(--text-muted);margin-top:2px;}
+.about-link-row .fa-chevron-left{color:var(--text-muted);font-size:.85rem;}
+.about-team-card{
+background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);
+border-radius:var(--radius);padding:22px 16px 20px;text-align:center;
+box-shadow:var(--shadow-sm);margin-bottom:8px;color:#fff;
+}
+.about-team-title{
+display:flex;align-items:center;justify-content:center;gap:10px;
+font-size:1.15rem;font-weight:800;margin-bottom:14px;
+}
+.about-team-title i{color:var(--green);font-size:1.1rem;}
+.about-development-name{color:#fff;font-size:1.15rem;font-weight:800;line-height:1.5;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;}
+.about-development-logo{display:flex;align-items:center;justify-content:center;min-height:78px;margin:2px auto 0;padding:4px 12px;border:1px solid rgba(142,240,178,.25);border-radius:20px;background:rgba(255,255,255,.08);}
+.about-development-logo img{display:block;width:min(100%,155px);height:70px;object-fit:contain;}
+.about-team-card .dev-copy{color:rgba(255,255,255,.65);font-size:.72rem;margin-top:18px;line-height:1.5;font-weight:400;}
+.about-feature-grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;
+}
+.about-feature{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+padding:14px 8px;text-align:center;box-shadow:var(--shadow-sm);
+}
+.about-feature i{font-size:1.15rem;color:var(--navy);margin-bottom:8px;display:block;}
+[data-theme="dark"] .about-feature i{color:var(--green);}
+.about-feature span{font-size:.7rem;font-weight:700;color:var(--text-muted);display:block;}
+</style><link rel="stylesheet" href="css/date-format.css?v=20261012-native-date"></head><body><div class="topbar"><a class="icon-btn" href="settings.html"><i class="fa-solid fa-arrow-right"></i></a><div style="flex:1;text-align:center;font-weight:800;" data-i18n="about.title">حول التطبيق</div><div style="width:42px;"></div></div><div class="container-app"><div class="about-hero"><div class="about-logo"><img src="images/logo_circle2.png" alt="نوريكس"></div><h1 data-i18n="common.appName">نوريكس</h1><div class="about-eng">Noryx</div><div class="about-version-badge"><i class="fa-solid fa-code-branch"></i><span id="aboutVersion">Version 1.2.2</span></div></div><div class="about-feature-grid"><div class="about-feature"><i class="fa-solid fa-users"></i><span data-i18n="about.manageCustomers">إدارة العملاء</span></div><div class="about-feature"><i class="fa-solid fa-file-invoice"></i><span data-i18n="about.proInvoices">فواتير احترافية</span></div><div class="about-feature"><i class="fa-solid fa-cloud-arrow-up"></i><span data-i18n="about.cloudSync">مزامنة سحابية</span></div></div><div class="about-card"><h3><i class="fa-solid fa-circle-info"></i><span data-i18n="about.aboutSection">عن التطبيق</span></h3><div class="about-desc" data-i18n-html="about.aboutDesc">
+تطبيق <b>نوريكس</b> يساعدك على إدارة العملاء والديون والفواتير بسهولة، مع متابعة الدفعات
+وتنظيم الحسابات بطريقة آمنة وسريعة، وفواتير احترافية قابلة للطباعة والمشاركة، ومزامنة
+سحابية فورية بين أجهزتك.
+</div></div><div class="about-card" style="padding:8px 14px;"><div class="about-link-row" id="btnPrivacy"><div class="about-link-icon"><i class="fa-solid fa-shield-halved"></i></div><div class="alr-text"><div class="alr-title" data-i18n="about.privacyPolicy">سياسة الخصوصية</div><div class="alr-sub" data-i18n="about.privacySub">كيف نحمي بياناتك ونتعامل معها</div></div><i class="fa-solid fa-chevron-left"></i></div><div class="about-link-row" id="btnContact"><div class="about-link-icon"><i class="fa-regular fa-envelope"></i></div><div class="alr-text"><div class="alr-title" data-i18n="about.contactDev">التواصل مع المطوّر</div><div class="alr-sub" data-i18n="about.contactSub">استفسارات، اقتراحات أو مشاكل تقنية</div></div><i class="fa-solid fa-chevron-left"></i></div><div class="about-link-row" id="btnRate"><div class="about-link-icon"><i class="fa-solid fa-star"></i></div><div class="alr-text"><div class="alr-title" data-i18n="about.rateApp">تقييم التطبيق</div><div class="alr-sub" data-i18n="about.rateSub">قيّمنا على متجر Google Play</div></div><i class="fa-solid fa-chevron-left"></i></div><div class="about-link-row" id="btnShare" style="border-bottom:none;"><div class="about-link-icon"><i class="fa-solid fa-share-nodes"></i></div><div class="alr-text"><div class="alr-title" data-i18n="about.shareApp">مشاركة التطبيق</div><div class="alr-sub" data-i18n="about.shareSub">أرسل التطبيق لأصدقائك</div></div><i class="fa-solid fa-chevron-left"></i></div></div><div class="about-team-card"><div class="about-team-title"><i class="fa-solid fa-code"></i><div class="about-development-name" id="developmentLabel">تطوير</div></div><div class="about-development-logo"><img src="images/mtsoft-logo.png" alt="MTSoft"></div><div class="dev-copy" id="aboutCopyright">© 2026 جميع الحقوق محفوظة</div></div></div><script src="vendor/sweetalert2.all.min.js"></script><script src="js/app.js?v=20261129-display-format-v5-amount-first-time-meridiem"></script><script src="js/input-protection.js?v=20261213-file-input-guard-v1"></script><script src="js/daily-usage.js"></script><script src="js/android-navigation.js"></script><script src="js/icons.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-auth-compat.js"></script><script src="vendor/firebase-firestore-compat.js"></script><script src="js/firebase.js"></script><script src="js/sync.js"></script><script src="js/devices.js?v=20261027-new-user-welcome-2"></script><script src="js/about.js"></script><script>
+(function(){
+var label=document.getElementById("developmentLabel");
+if(label) label.textContent=(window.I18N && window.I18N.lang === "en") ? "Development" : "تطوير";
+})();
+</script><script src="js/date-format.js?v=20261129-date-display-v1"></script></body></html>

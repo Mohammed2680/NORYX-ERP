@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6FB"
+    android:padding="20dp">
+
+
+    <LinearLayout
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+
+
+        <TextView
+            android:id="@+id/customerNameDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="👤 اسم العميل"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#0B2A5B"/>
+
+
+
+        <TextView
+            android:id="@+id/customerPhoneDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📞 رقم الهاتف"
+            android:textSize="20sp"
+            android:layout_marginTop="15dp"/>
+
+
+
+        <TextView
+            android:id="@+id/customerAmountDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💰 الرصيد: 0 ريال"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#008000"
+            android:layout_marginTop="20dp"/>
+
+
+
+
+        <Button
+            android:id="@+id/btnInvoice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🧾 طباعة الفاتورة"
+            android:textSize="18sp"
+            android:layout_marginTop="30dp"/>
+
+
+
+
+        <Button
+            android:id="@+id/btnStatement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📄 كشف الحساب"
+            android:textSize="18sp"
+            android:layout_marginTop="15dp"/>
+
+
+
+
+        <Button
+            android:id="@+id/btnAddDebt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="➕ إضافة دين"
+            android:textSize="18sp"
+            android:layout_marginTop="15dp"/>
+
+
+
+
+
+        <Button
+            android:id="@+id/btnAddPayment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="➕ إضافة دفعة"
+            android:textSize="18sp"
+            android:layout_marginTop="15dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="سجل الديون"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#0B2A5B"
+            android:layout_marginTop="30dp"/>
+
+
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/debtsRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginTop="15dp"/>
+
+
+
+    </LinearLayout>
+
+
+</ScrollView>

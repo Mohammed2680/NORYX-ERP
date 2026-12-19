@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "97332781212",
+    "firebase_url": "https://debtix-web-b2ba1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "debtix-web-b2ba1",
+    "storage_bucket": "debtix-web-b2ba1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:97332781212:android:b30b8bbe6e99c604d74d59",
+        "android_client_info": {
+          "package_name": "com.debts.android"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "97332781212-1mankvsqcl0smcgbin426ng4q2m3r5pp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.debts.android",
+            "certificate_hash": "03c165e49e1080459fa8257ff256d32d84525a62"
+          }
+        },
+        {
+          "client_id": "97332781212-3llndniakqr2u2k3rtq7c2oam86mbbem.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4Swn8m5Zfs_XgO6DSmP9SNzDjoUUo3UY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "97332781212-34d23t185nccaq2bmcjh6kmagndtf2op.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

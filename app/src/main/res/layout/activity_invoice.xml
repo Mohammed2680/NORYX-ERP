@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6FB"
+    android:padding="16dp">
+
+
+    <LinearLayout
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+
+
+        <!-- رأس الفاتورة -->
+
+        <TextView
+
+            android:id="@+id/shopName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ديوني"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#0B2A5B"
+            android:gravity="center"/>
+
+
+        <TextView
+
+            android:id="@+id/shopInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="نظام إدارة الديون"
+            android:gravity="center"
+            android:textSize="15sp"/>
+
+
+
+
+        <!-- معلومات الفاتورة -->
+
+        <LinearLayout
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:padding="15dp"
+            android:layout_marginTop="20dp">
+
+
+            <TextView
+                android:id="@+id/invoiceType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="فاتورة آجلة"
+                android:textStyle="bold"/>
+
+
+            <TextView
+                android:id="@+id/invoiceNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="#000001"/>
+
+
+            <TextView
+                android:id="@+id/invoiceDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+
+            <TextView
+                android:id="@+id/debtStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="الحالة: مستحق"/>
+
+
+        </LinearLayout>
+
+
+
+
+
+        <!-- بيانات العميل -->
+
+
+        <TextView
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="بيانات العميل"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"/>
+
+
+
+        <LinearLayout
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:padding="15dp">
+
+
+            <TextView
+                android:id="@+id/customerNameInvoice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"/>
+
+
+            <TextView
+                android:id="@+id/customerPhoneInvoice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="17sp"/>
+
+
+        </LinearLayout>
+
+
+
+
+
+
+        <!-- تفاصيل الفاتورة -->
+
+
+        <TextView
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="تفاصيل الحساب"
+            android:textStyle="bold"
+            android:textSize="19sp"
+            android:layout_marginTop="20dp"/>
+
+
+
+        <LinearLayout
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white">
+
+
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:background="#0B2A5B"
+                android:orientation="horizontal">
+
+
+
+                <TextView
+
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="2"
+                    android:text="الوصف"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"/>
+
+
+
+                <TextView
+
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="الكمية"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"/>
+
+
+
+                <TextView
+
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="المبلغ"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"/>
+
+
+            </LinearLayout>
+
+
+
+            <androidx.recyclerview.widget.RecyclerView
+
+                android:id="@+id/invoiceItemsRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"/>
+
+
+        </LinearLayout>
+
+
+
+
+
+
+
+        <!-- الملخص المالي -->
+
+
+        <TextView
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ملخص الحساب"
+            android:textStyle="bold"
+            android:textSize="19sp"
+            android:layout_marginTop="20dp"/>
+
+
+
+        <LinearLayout
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:padding="15dp">
+
+
+            <TextView
+                android:id="@+id/previousBalance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+
+            <TextView
+                android:id="@+id/invoiceTotal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+
+            <TextView
+                android:id="@+id/invoiceDiscount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+
+            <TextView
+                android:id="@+id/paidAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+
+            <TextView
+                android:id="@+id/remainingAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"/>
+
+
+            <TextView
+                android:id="@+id/currentBalance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"/>
+
+
+        </LinearLayout>
+
+
+
+
+
+
+        <!-- QR -->
+
+
+        <ImageView
+
+            android:id="@+id/invoiceQr"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"/>
+
+
+
+
+
+
+        <!-- الملاحظات -->
+
+
+        <TextView
+
+            android:id="@+id/invoiceNotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="شكراً لتعاملكم معنا"
+            android:gravity="center"
+            android:layout_marginTop="20dp"/>
+
+
+
+
+
+
+        <!-- الأزرار -->
+
+
+        <Button
+
+            android:id="@+id/btnPdf"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📄 إنشاء PDF"/>
+
+
+
+        <Button
+
+            android:id="@+id/btnPrint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🖨 طباعة الفاتورة"/>
+
+
+
+        <Button
+
+            android:id="@+id/btnWhatsapp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🟢 إرسال واتساب"/>
+
+
+
+        <Button
+
+            android:id="@+id/btnShare"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📤 مشاركة"/>
+
+
+
+    </LinearLayout>
+
+
+</ScrollView>

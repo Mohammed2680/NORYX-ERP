@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نوريكس</string>
+    <string name="hello_world">Noryx</string>
+
+    <string name="debtix_web_login_url">https://debtix.mtaltawaf.com/login</string>
+    <string name="qr_access_title">استخدام Noryx على جهاز آخر</string>
+    <string name="qr_access_description">امسح رمز QR باستخدام كاميرا جهازك لفتح Noryx.</string>
+    <string name="qr_access_supporting">بعد المسح، سيتم فتح صفحة تسجيل الدخول لتأكيد حسابك.</string>
+    <string name="qr_access_close">إغلاق</string>
+    <string name="qr_access_content_description">رمز QR لفتح Noryx على جهاز آخر</string>
+    <string name="contact_picker_choose_number">اختر رقم الهاتف</string>
+    <string name="update_title">جارٍ تحديث نوريكس</string>
+    <string name="update_available_title">يتوفر تحديث جديد</string>
+    <string name="update_available_message">يتوفر إصدار أحدث من تطبيق نوريكس.</string>
+    <string name="update_now">تحديث الآن</string>
+    <string name="update_later">لاحقًا</string>
+    <string name="update_preparing">جارٍ تجهيز التحديث</string>
+    <string name="update_downloading">جارٍ تنزيل التحديث</string>
+    <string name="update_downloaded_title">اكتمل تنزيل التحديث</string>
+    <string name="update_downloaded_message">التحديث جاهز للتثبيت.</string>
+    <string name="update_ready_to_install">يمكنك إكمال التثبيت الآن.</string>
+    <string name="update_complete">إكمال التحديث</string>
+    <string name="update_installing">جارٍ تثبيت التحديث</string>
+    <string name="update_failed">تعذر إكمال التحديث. يمكنك المحاولة مرة أخرى.</string>
+    <string name="update_cancelled">تم إلغاء التحديث. يمكنك المحاولة مرة أخرى.</string>
+    <string name="update_retry">المحاولة مرة أخرى</string>
+    <string name="update_open_play">فتح Google Play</string>
+    <string name="update_flexible_unavailable">التحديث داخل التطبيق غير متاح لهذا الإصدار. افتح صفحة التطبيق الرسمية في Google Play.</string>
+    <string name="update_progress_unavailable">جارٍ التنزيل — نسبة التقدم غير متاحة من Google Play حاليًا.</string>
+    <string name="update_download_size">%3$d%% — %1$s من %2$s</string>
+    <string name="update_restart">إعادة تشغيل التطبيق</string>
+</resources>

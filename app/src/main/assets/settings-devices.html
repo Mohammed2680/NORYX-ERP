@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="js/i18n.js"></script><script src="js/android-bridge.js"></script><script src="js/theme-bootstrap.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>إدارة الأجهزة - نوريكس</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B2A5B"><link rel="stylesheet" href="vendor/bootstrap.rtl.min.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/date-format.css?v=20261012-native-date"></head><body><div class="topbar"><div class="icon-btn" onclick="location.href='settings.html'"><i class="fa-solid fa-arrow-right"></i></div><div style="flex:1;text-align:center;font-weight:800;">إدارة الأجهزة</div><div style="width:42px;"></div></div><div class="container-app"><div id="devicesUnavailable" class="empty-state hidden"><i class="fa-solid fa-mobile-screen-button"></i><div>إدارة الأجهزة متاحة داخل تطبيق نوريكس على أندرويد فقط، بعد تسجيل الدخول.</div></div><div id="devicesLoading" class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><div>جارٍ تحميل قائمة الأجهزة...</div></div><div id="devicesContent" class="hidden"><div class="settings-group"><div class="settings-row" style="cursor:default;"><div class="sr-left"><div class="sr-icon"><i class="fa-solid fa-arrows-rotate" id="syncNowIcon"></i></div><div><div id="syncNowLabel">مزامنة الآن</div><div id="syncNowStatus" class="text-muted-app" style="font-size:.72rem;margin-top:2px;">—</div></div></div><button id="syncNowBtn" class="btn-app btn-navy" style="padding:8px 16px;font-size:.85rem;" onclick="onSyncNowClick()">♻️ مزامنة الآن</button></div></div><div class="settings-group"><h3>الجهاز الحالي</h3><div id="currentDeviceSlot"></div></div><div class="settings-group"><h3>أجهزة أخرى مرتبطة بحسابك</h3><div id="otherDevicesSlot"></div><div id="noOtherDevices" class="empty-state hidden" style="padding:30px 20px;"><i class="fa-solid fa-check"></i><div>لا توجد أجهزة أخرى مسجَّلة بهذا الحساب حالياً.</div></div></div><div style="text-align:center;color:var(--text-muted);font-size:.75rem;margin:20px 0 30px;">
+تعطيل جهاز يمنعه من قراءة أو كتابة بيانات حسابك ومن الاستمرار في المزامنة، ويسجّل خروجه تلقائياً إن كان متصلاً حالياً.
+</div></div></div><nav class="bottom-nav" id="bottomNav"></nav><script src="vendor/sweetalert2.all.min.js"></script><script src="js/app.js?v=20261129-display-format-v5-amount-first-time-meridiem"></script><script src="js/input-protection.js?v=20261213-file-input-guard-v1"></script><script src="js/daily-usage.js"></script><script src="js/android-navigation.js"></script><script src="js/icons.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-auth-compat.js"></script><script src="vendor/firebase-firestore-compat.js"></script><script src="js/firebase.js"></script><script src="js/sync.js"></script><script src="js/devices.js?v=20261027-new-user-welcome-2"></script><script>
+Auth.requireAuth();
+renderBottomNav("settings");
+/* هذه الصفحة UI بحت — كل منطق التسجيل/المراقبة/الحماية موجود في
+devices.js (window.Devices)، ولا تُكرَّر هنا أي قاعدة عمل. */
+function deviceStatusBadge(status) {
+if (status === "disabled") {
+return '<span class="badge-status badge-late">معطَّل</span>';
+}
+return '<span class="badge-status badge-paid">نشط</span>';
+}
+function formatLastActive(date) {
+if (!date) return "—";
+return window.Utils && window.Utils.timeAgo
+? timeAgo(date.toISOString())
+: toWesternDigits(date.toLocaleString("en-US"));
+}
+function deviceIcon(platform) {
+return platform === "android" ? "fa-solid fa-mobile-screen-button" : "fa-solid fa-desktop";
+}
+function renderCurrentDevice(device) {
+const slot = qs("#currentDeviceSlot");
+if (!device) {
+slot.innerHTML = '<div class="text-muted-app" style="padding:8px 4px;">تعذّر تحديد الجهاز الحالي.</div>';
+return;
+}
+slot.innerHTML = `
+<div class="list-card" style="cursor:default;"><div style="display:flex;align-items:center;gap:12px;"><div class="avatar" style="background:var(--navy);color:var(--green);"><i class="${deviceIcon(device.platform)}"></i></div><div><div class="lc-name">${escapeHtml(device.deviceName)}</div><div class="lc-meta">آخر نشاط: ${escapeHtml(formatLastActive(device.lastActiveAt))}</div></div></div><div class="lc-right" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;"><span class="pill pill-green" style="color:var(--navy-dark);">هذا الجهاز</span>
+${deviceStatusBadge(device.status)}
+</div></div>
+`;
+}
+function renderOtherDevices(devices) {
+const slot = qs("#otherDevicesSlot");
+const emptyEl = qs("#noOtherDevices");
+if (!devices.length) {
+slot.innerHTML = "";
+emptyEl.classList.remove("hidden");
+return;
+}
+emptyEl.classList.add("hidden");
+slot.innerHTML = devices.map((device) => {
+const isDisabled = device.status === "disabled";
+const toggleLabel = isDisabled ? "إعادة تفعيل" : "تعطيل";
+const toggleAction = isDisabled ? "enable" : "disable";
+const toggleClass = isDisabled ? "btn-green" : "btn-outline";
+return `
+<div class="list-card" style="cursor:default;flex-wrap:wrap;"><div style="display:flex;align-items:center;gap:12px;"><div class="avatar" style="background:var(--blue-bg);color:var(--navy);"><i class="${deviceIcon(device.platform)}"></i></div><div><div class="lc-name">${escapeHtml(device.deviceName)}</div><div class="lc-meta">آخر نشاط: ${escapeHtml(formatLastActive(device.lastActiveAt))}</div></div></div><div class="lc-right">${deviceStatusBadge(device.status)}</div><div style="flex-basis:100%;display:flex;gap:8px;margin-top:12px;"><button class="btn-app ${toggleClass}" style="padding:10px;font-size:.82rem;" onclick="onToggleDevice('${device.id}', '${toggleAction}')">${toggleLabel}</button><button class="btn-app btn-outline" style="padding:10px;font-size:.82rem;color:var(--red);border-color:var(--red-bg);" onclick="onRemoveDevice('${device.id}')">حذف</button></div></div>
+`;
+}).join("");
+}
+async function loadDevicesList() {
+if (!window.Devices || !Devices.enabled()) {
+qs("#devicesLoading").classList.add("hidden");
+qs("#devicesUnavailable").classList.remove("hidden");
+return;
+}
+try {
+const all = await Devices.list();
+const current = all.find((d) => d.isCurrent) || null;
+const others = all.filter((d) => !d.isCurrent);
+renderCurrentDevice(current);
+renderOtherDevices(others);
+qs("#devicesLoading").classList.add("hidden");
+qs("#devicesContent").classList.remove("hidden");
+} catch (e) {
+console.warn("تعذر تحميل قائمة الأجهزة", e);
+qs("#devicesLoading").classList.add("hidden");
+qs("#devicesUnavailable").classList.remove("hidden");
+}
+}
+/* تعطيل/تفعيل جهاز آخر — يتطلب تأكيداً صريحاً دائماً قبل التنفيذ،
+ولا ينفَّذ شيء عند الضغط العرضي. */
+window.onToggleDevice = async function (deviceId, action) {
+const isDisable = action === "disable";
+const ok = await confirmDialog(
+isDisable ? "تعطيل هذا الجهاز؟" : "إعادة تفعيل هذا الجهاز؟",
+isDisable
+? "سيُمنع هذا الجهاز فوراً من قراءة أو كتابة بيانات حسابك أو الاستمرار في المزامنة، وسيُسجَّل خروجه تلقائياً إن كان متصلاً الآن."
+: "سيُسمح لهذا الجهاز بالمزامنة مجدداً.",
+isDisable ? "تعطيل" : "تفعيل"
+);
+if (!ok) return;
+try {
+if (isDisable) {
+await Devices.disable(deviceId);
+toast("success", "تم تعطيل الجهاز");
+} else {
+await Devices.enable(deviceId);
+toast("success", "تمت إعادة تفعيل الجهاز");
+}
+loadDevicesList();
+} catch (e) {
+toast("error", "تعذر تنفيذ العملية، تحقق من الاتصال بالإنترنت");
+}
+};
+/* حذف جهاز — تأكيد صريح إضافي (نص تحذيري أوضح) قبل أي حذف نهائي. */
+window.onRemoveDevice = async function (deviceId) {
+const ok = await confirmDialog(
+"حذف هذا الجهاز نهائياً؟",
+"سيُحذف هذا الجهاز من قائمة أجهزة حسابك ويُمنع فوراً من المزامنة، وسيُسجَّل خروجه تلقائياً إن كان متصلاً الآن. لا يمكن التراجع عن هذا الإجراء.",
+"حذف نهائياً"
+);
+if (!ok) return;
+try {
+await Devices.remove(deviceId);
+toast("success", "تم حذف الجهاز");
+loadDevicesList();
+} catch (e) {
+toast("error", "تعذر تنفيذ العملية، تحقق من الاتصال بالإنترنت");
+}
+};
+/* ---------------- زر ♻️ مزامنة الآن ----------------
+ينفّذ مزامنة فعلية حقيقية عبر Sync.manualSync() (نفس منطق الدفع/السحب
+الأساسي المستخدم في المزامنة اللحظية بالضبط — وليس نظاماً موازياً،
+وليس Reload/Refresh ولا polling). يعطّل الزر أثناء التنفيذ لمنع
+الضغط المتكرر، ويعرض الحالة بوضوح، ويحفظ "آخر مزامنة" محلياً. */
+const LAST_MANUAL_SYNC_KEY = "diouni_last_manual_sync_ms";
+function paintLastSyncStatus() {
+const el = qs("#syncNowStatus");
+if (!el) return;
+try {
+const raw = localStorage.getItem(LAST_MANUAL_SYNC_KEY);
+if (!raw) {
+el.textContent = "لم تتم مزامنة يدوية بعد";
+return;
+}
+const iso = new Date(Number(raw)).toISOString();
+el.textContent = "آخر مزامنة: " + (window.timeAgo ? timeAgo(iso) : toWesternDigits(new Date(Number(raw)).toLocaleString("en-US")));
+} catch (e) {
+el.textContent = "—";
+}
+}
+window.onSyncNowClick = async function () {
+const btn = qs("#syncNowBtn");
+const statusEl = qs("#syncNowStatus");
+const icon = qs("#syncNowIcon");
+if (!btn || btn.disabled) return;
+if (!window.Sync || typeof Sync.manualSync !== "function") {
+toast("error", "المزامنة غير متاحة الآن");
+return;
+}
+btn.disabled = true;
+btn.textContent = "⏳ جاري المزامنة...";
+if (icon) icon.classList.add("fa-spin");
+if (statusEl) statusEl.textContent = "جاري المزامنة...";
+try {
+const result = await Sync.manualSync();
+if (result && result.success) {
+btn.textContent = "✓ تمت المزامنة";
+try {
+localStorage.setItem(LAST_MANUAL_SYNC_KEY, String(Date.now()));
+} catch (e) {}
+toast("success", result.message || "تمت المزامنة بنجاح");
+// إعادة تحميل قائمة الأجهزة أيضاً (قد تكون تغيّرت من جهاز آخر)
+loadDevicesList();
+} else {
+btn.textContent = "⚠️ فشلت المزامنة";
+toast("error", (result && result.message) || "فشلت المزامنة");
+}
+} catch (e) {
+btn.textContent = "⚠️ فشلت المزامنة";
+toast("error", "فشلت المزامنة — حاول مرة أخرى");
+} finally {
+if (icon) icon.classList.remove("fa-spin");
+paintLastSyncStatus();
+setTimeout(() => {
+btn.disabled = false;
+btn.textContent = "♻️ مزامنة الآن";
+}, 1500);
+}
+};
+paintLastSyncStatus();
+/* Devices.enabled() يتطلب fbAuth.currentUser، وهو غير متوفر فوراً عند
+تحميل الصفحة (استعادة جلسة Firebase غير متزامنة) — لذا ننتظر أول
+إشعار onAuthStateChanged قبل محاولة تحميل القائمة، بدل الاعتماد على
+حالة لحظة التحميل فقط. */
+if (window.__FIREBASE_READY__ && window.fbAuth) {
+window.fbAuth.onAuthStateChanged(function (user) {
+if (user) loadDevicesList();
+});
+} else {
+qs("#devicesLoading").classList.add("hidden");
+qs("#devicesUnavailable").classList.remove("hidden");
+}
+</script><script src="js/date-format.js?v=20261129-date-display-v1"></script></body></html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="js/i18n.js"></script><script src="js/legacy-en-extra.js"></script><script src="js/android-bridge.js"></script><script src="js/theme-bootstrap.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>الرئيسية - نوريكس</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B2A5B"><link rel="stylesheet" href="vendor/bootstrap.rtl.min.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard-currency-carousel.css?v=20261130-root-swipe-fix-v2"><link rel="stylesheet" href="css/date-format.css?v=20261012-native-date"></head><body><header class="dashboard-header"><div class="topbar dashboard-topbar"><div class="welcome-block"><div class="welcome-line"><span id="greetingText">صباح الخير</span><img src="icons/svg/welcom.svg" alt="" aria-hidden="true"></div><div class="brand" id="shopName">نوريكس</div></div><div class="header-search search-pill" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="globalSearch" type="search" placeholder="بحث" aria-label="بحث" autocomplete="off"></div><button class="topbar-icon notification-action" id="notificationButton" type="button" aria-label="الإشعارات" title="الإشعارات" onclick="openNotifications()"><i class="fa-solid fa-bell"></i><span class="dot hidden" id="notificationBadge" aria-hidden="true"></span></button><button class="topbar-icon mode-toggle" id="modeToggle" type="button" aria-label="تبديل الوضع" title="تبديل الوضع"><img id="modeIcon" src="icons/svg/moon.svg" alt=""></button></div></header><div class="container-app"><div class="hero-card currency-hero" id="currencyCarousel"><div class="carousel-heading"><div class="hc-label" id="currencyCarouselTitle" data-i18n="dashboard.totalDue">إجمالي الديون المستحقة</div><span class="currency-name-chip" id="currencyCarouselName" aria-live="polite"></span></div><div class="currency-carousel-viewport" id="currencyCarouselViewport" role="region" tabindex="0" aria-roledescription="carousel" aria-label="إجمالي الديون حسب العملة"><div class="currency-carousel-track" id="currencyCarouselTrack"></div></div><div class="currency-carousel-footer"><div class="currency-carousel-dots" id="currencyCarouselDots" role="group" aria-label="اختيار العملة"></div><span class="currency-carousel-count" id="currencyCarouselCount"></span></div><div class="hc-badges"><span class="pill pill-ghost"><i class="fa-solid fa-cloud"></i><span data-i18n="dashboard.synced">تمت المزامنة</span></span><span class="pill pill-green" id="growthPill"><i class="fa-solid fa-arrow-trend-up"></i> +0% هذا الشهر</span></div></div><div class="stat-grid"><div class="stat-card" role="link" tabindex="0" onclick="location.href='customers.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='customers.html'"><div class="st-icon" style="background:var(--blue-bg);color:var(--navy)"><i class="fa-solid fa-user-group"></i></div><div class="st-value" id="stCustomers">0</div><div class="st-label" data-i18n="dashboard.customersCount">عدد العملاء</div></div><div class="stat-card stat-card-link" role="link" tabindex="0" aria-label="المدفوع اليوم" data-i18n-aria-label="dashboard.paidToday" onclick="location.href='customers.html?filter=paid'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='customers.html?filter=paid'}"><div class="st-icon" style="background:#E4F9EC;color:var(--green-darker)"><i class="fa-solid fa-sack-dollar"></i></div><div class="st-value" id="stToday">0</div><div class="st-label" data-i18n="dashboard.paidToday">المدفوع اليوم</div></div><div class="stat-card stat-card-link" role="link" tabindex="0" aria-label="حسابات متأخرة" data-i18n-aria-label="dashboard.lateAccounts" onclick="location.href='customers.html?filter=late'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='customers.html?filter=late'}"><div class="st-icon" style="background:var(--red-bg);color:var(--red)"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="st-value" id="stLate">0</div><div class="st-label" data-i18n="dashboard.lateAccounts">حسابات متأخرة</div></div><div class="stat-card stat-card-link" role="link" tabindex="0" aria-label="المتبقي تحصيله" data-i18n-aria-label="dashboard.remaining" onclick="location.href='customers.html?filter=debtor'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='customers.html?filter=debtor'}"><div class="st-icon" style="background:var(--amber-bg);color:var(--amber)"><i class="fa-solid fa-scale-balanced"></i></div><div class="st-value" id="stRemain">0</div><div class="st-label" data-i18n="dashboard.remaining">المتبقي تحصيله</div></div></div><div class="quick-actions"><div class="qa-card navy" onclick="location.href='new-debt.html'"><div class="qa-icon"><i class="fa-solid fa-credit-card"></i></div><div class="qa-label" data-i18n="dashboard.newDebt">دين جديد</div></div><div class="qa-card green" onclick="location.href='customers.html?new=1'"><div class="qa-icon"><i class="fa-solid fa-user-plus"></i></div><div class="qa-label" data-i18n="dashboard.newCustomer">عميل جديد</div></div><div class="qa-card report" onclick="location.href='reports.html'"><div class="qa-icon"><i class="fa-solid fa-chart-column"></i></div><div class="qa-label" data-i18n="nav.reports">التقارير</div></div></div><div class="section-head"><h2 data-i18n="dashboard.recentTxns">أحدث المعاملات</h2><a href="customers.html" data-i18n="dashboard.viewAll">عرض الكل</a></div><div id="recentList"></div></div><button class="fab" onclick="location.href='new-debt.html'"><i class="fa-solid fa-plus"></i></button><nav class="bottom-nav" id="bottomNav"></nav><script src="vendor/sweetalert2.all.min.js"></script><script src="js/app.js?v=20261129-display-format-v5-amount-first-time-meridiem"></script><script src="js/currency-carousel-gesture.js?v=20261130-root-swipe-fix-v2"></script><script src="js/dashboard-currency-carousel.js?v=20261130-root-swipe-fix-v2"></script><script src="js/input-protection.js?v=20261213-file-input-guard-v1"></script><script src="js/daily-usage.js"></script><script src="js/android-navigation.js"></script><script src="js/icons.js"></script><script src="vendor/firebase-app-compat.js"></script><script src="vendor/firebase-auth-compat.js"></script><script src="vendor/firebase-firestore-compat.js"></script><script src="js/firebase.js"></script><script src="js/sync.js"></script><script src="js/devices.js?v=20261027-new-user-welcome-2"></script><script>
+Auth.requireAuth();
+renderBottomNav("home");
+// يعرض الجرس صندوق الإشعارات الواردة ويحدّث شارة غير المقروء.
+function refreshNotificationBadge() {
+const badge = qs("#notificationBadge");
+if (!badge) return;
+let hasUnread = false;
+try {
+hasUnread = !!(window.Android && typeof Android.hasUnreadNotifications === "function" && Android.hasUnreadNotifications());
+} catch (_) {}
+badge.classList.toggle("hidden", !hasUnread);
+}
+function openNotifications() {
+location.href = "notifications.html";
+}
+window.refreshNotificationBadge = refreshNotificationBadge;
+window.openNotifications = openNotifications;
+refreshNotificationBadge();
+function getHijriDate(date) {
+const parts = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", {
+day: "numeric",
+month: "numeric",
+year: "numeric"
+}).formatToParts(date);
+const result = {};
+for (const part of parts) {
+if (part.type !== "literal") {
+result[part.type] = Number(part.value);
+}
+}
+return {
+day: result.day,
+month: result.month,
+year: result.year
+};
+}
+function greetingForNow(date = new Date()) {
+const hour = date.getHours();
+const hijri = getHijriDate(date);
+const isEnglish = window.I18N?.lang === "en" || document.documentElement.lang === "en";
+const greeting = (arabic, english) => isEnglish ? english : arabic;
+/*
+* عيد الفطر
+* يبدأ من الساعة 12:00 منتصف الليل
+* في أول يوم من شوال
+* وينتهي بنهاية يوم 5 شوال.
+*/
+const isEidAlFitr =
+hijri.month === 10 &&
+hijri.day >= 1 &&
+hijri.day <= 5;
+if (isEidAlFitr) {
+return greeting("عيد مبارك 🌙", "Blessed Eid 🌙");
+}
+/*
+* عيد الأضحى
+* يبدأ يوم 9 ذو الحجة الساعة 6 مساءً
+* وينتهي يوم 12 ذو الحجة الساعة 6 مساءً.
+*/
+const isEidAlAdha =
+(hijri.month === 12 && hijri.day === 9 && hour >= 18) ||
+(hijri.month === 12 && hijri.day === 10) ||
+(hijri.month === 12 && hijri.day === 11) ||
+(hijri.month === 12 && hijri.day === 12 && hour < 18);
+if (isEidAlAdha) {
+return greeting("عيدك مبارك 🐑", "Blessed Eid 🐑");
+}
+/*
+* الجمعة
+* تبدأ من الخميس الساعة 6 مساءً
+* وتنتهي الجمعة الساعة 6 مساءً.
+*/
+const day = date.getDay();
+const isFridayPeriod =
+(day === 4 && hour >= 18) ||
+day === 5;
+if (isFridayPeriod) {
+if (day === 5 && hour >= 18) {
+return greeting("مساء الخير", "Good evening");
+}
+return greeting("جمعة مباركة 🤍", "Blessed Friday 🤍");
+}
+/*
+* صباح الخير
+* من 4:00 صباحًا إلى 11:59 صباحًا.
+*/
+if (hour >= 4 && hour < 12) {
+return greeting("صباح الخير", "Good morning");
+}
+/*
+* مساء الخير
+* من 12:00 ظهرًا إلى 3:59 صباحًا.
+*/
+return greeting("مساء الخير", "Good evening");
+}
+qs("#greetingText").textContent = greetingForNow();
+const modeToggle = qs("#modeToggle");
+function syncModeIcon() {
+const dark = document.documentElement.getAttribute("data-theme") === "dark";
+const icon = qs("#modeIcon");
+if (icon) icon.src = dark ? "icons/svg/sun.svg" : "icons/svg/moon.svg";
+if (modeToggle) modeToggle.setAttribute("aria-label", dark ? "التبديل إلى الوضع النهاري" : "التبديل إلى الوضع الليلي");
+}
+if (modeToggle) modeToggle.addEventListener("click", () => {
+const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+DB.saveSettings({ theme: next });
+applyTheme();
+syncModeIcon();
+if (window.Sync) window.Sync.requestPush();
+});
+syncModeIcon();
+window.addEventListener("debtix:theme-changed", syncModeIcon);
+try {
+const themeMedia = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+if (themeMedia && typeof themeMedia.addEventListener === "function") themeMedia.addEventListener("change", syncModeIcon);
+} catch (_) {}
+const globalSearch = qs("#globalSearch");
+if (globalSearch) globalSearch.addEventListener("keydown", (event) => {
+if (event.key === "Enter" && globalSearch.value.trim()) location.href = "customers.html?search=" + encodeURIComponent(globalSearch.value.trim());
+});
+// اسم النشاط الفعلي من الإعدادات (كان ثابتاً بالخطأ على "نوريكس" دائماً
+// بغض النظر عمّا يضبطه المستخدم في صفحة الإعدادات).
+qs("#shopName").textContent = DB.getSettings().shopName || "نوريكس";
+// يقرأ معاملات عميل من Android ويعيدها كمصفوفة دائماً (بعض التطبيقات تُرجع JSON نصي)
+function getCustomerTxns(customerId) {
+const raw = Android.getTransactions(customerId);
+if (!raw) return [];
+if (typeof raw === "string") {
+try { return JSON.parse(raw) || []; } catch (e) { return []; }
+}
+return raw;
+}
+// الرصيد = مجموع الديون - مجموع التسديدات
+function calcBalances(txns, cutoff = null) {
+const balances = Object.create(null);
+txns.forEach(t => {
+if (cutoff && String(t.date || "") >= cutoff) return;
+const code = effectiveCurrencyCode(t.currencyCode);
+const amount = Number(t.amount) || 0;
+balances[code] = (balances[code] || 0) + (t.type === "debt" ? amount - (Number(t.discount) || 0) : t.type === "payment" ? -amount : 0);
+});
+return balances;
+}
+function positiveBalances(balances) {
+const out = Object.create(null);
+Object.keys(balances).forEach(code => { if (balances[code] > 0.000001) out[code] = balances[code]; });
+return out;
+}
+function showBalances(balances) {
+return formatCurrencyBalances(balances, false) || formatCurrencyAmount(0, DB.getSettings().currency);
+}
+// حسابات متأخرة = رصيد العميل الحالي أكبر من صفر
+function statusBadge(balance) {
+if (balance <= 0) return `<span class="badge-status badge-paid">${t("dashboard.paid")}</span>`;
+return `<span class="badge-status badge-late">${t("dashboard.late")}</span>`;
+}
+function renderDashboard() {
+const customers = JSON.parse(Android.getCustomers());
+const today = todayISO();
+const customersById = Object.fromEntries(customers.map(c => [String(c.id), c]));
+const todayPaidByCurrency = Object.create(null);
+let lateCount = 0;
+const balancesByCustomer = {};
+const totalByCurrency = Object.create(null);
+let allTxns = [];
+// One bridge/database read for the dashboard instead of one read per
+// customer. The fallback preserves compatibility with older APKs and is
+// used only when the bulk API is unavailable or malformed, not when it
+// returns a valid empty list.
+let bulkReadAvailable = typeof Android.getAllTransactions === "function";
+if (bulkReadAvailable) {
+try {
+const raw = Android.getAllTransactions();
+const parsed = raw ? JSON.parse(raw) : [];
+if (Array.isArray(parsed)) allTxns = parsed;
+else bulkReadAvailable = false;
+} catch (e) {
+bulkReadAvailable = false;
+}
+}
+if (!bulkReadAvailable) {
+customers.forEach(c => {
+const txns = getCustomerTxns(c.id);
+txns.forEach(t => allTxns.push(Object.assign({}, t, { customerId: c.id })));
+});
+}
+allTxns = allTxns.map(t => Object.assign({}, t, {
+customerId: Number(t.customerId),
+customerName: (customersById[String(t.customerId)] || {}).name || t.customerName || ""
+}));
+const txnsByCustomer = {};
+allTxns.forEach(t => {
+const key = String(t.customerId);
+(txnsByCustomer[key] ||= []).push(t);
+if (t.type === "payment" && t.date === today) {
+const code = effectiveCurrencyCode(t.currencyCode);
+todayPaidByCurrency[code] = (todayPaidByCurrency[code] || 0) + (Number(t.amount) || 0);
+}
+});
+customers.forEach(c => {
+const bal = positiveBalances(calcBalances(txnsByCustomer[String(c.id)] || []));
+balancesByCustomer[c.id] = bal;
+Object.keys(bal).forEach(code => { totalByCurrency[code] = (totalByCurrency[code] || 0) + bal[code]; });
+if (Object.keys(bal).length) lateCount++;
+});
+// نسبة التغير الشهرية في رصيد الديون المتبقي:
+// الديون ترفع الرصيد، والسداد يخفضه بحسب المبلغ.
+// تتم مقارنة رصيد نهاية الشهر السابق برصيد الشهر الحالي حتى لا تظهر
+// نسبة 100% تلقائياً عند عدم وجود خط أساس صالح.
+const now = new Date();
+const startOfMonth = (year, month) => new Date(year, month, 1);
+const currentMonthStart = startOfMonth(now.getFullYear(), now.getMonth());
+const growthText = "حسب العملة";
+const growthPill = qs("#growthPill");
+if (growthPill) growthPill.innerHTML = `<i class="fa-solid fa-arrow-trend-up"></i> ${growthText}`;
+window.renderCurrencyCarousel && window.renderCurrencyCarousel(totalByCurrency, allTxns);
+qs("#stCustomers").textContent = customers.length;
+qs("#stToday").textContent = showBalances(todayPaidByCurrency);
+qs("#stLate").textContent = lateCount;
+qs("#stRemain").textContent = showBalances(totalByCurrency);
+// أحدث المعاملات (5) من جميع العملاء
+allTxns.sort((a, b) => b.id - a.id);
+const recent = allTxns.slice(0, 5);
+const list = qs("#recentList");
+if (!recent.length) {
+list.innerHTML = `<div class="empty-state"><i class="fa-regular fa-folder-open"></i>${t("dashboard.noTxns")}</div>`;
+return;
+}
+list.innerHTML = recent.map(t => {
+const color = avatarColorFor(t.customerId);
+const bal = balancesByCustomer[t.customerId] || Object.create(null);
+return `<div class="list-card" onclick="location.href='customer.html?id=${t.customerId}'"><div style="display:flex;align-items:center;gap:12px;"><div class="avatar" style="background:${color.bg};color:${color.fg}">${initialLetter(t.customerName)}</div><div><div class="lc-name">${t.customerName}</div><div class="lc-meta">${t.date || "-"}</div></div></div><div class="lc-right"><div class="lc-amount ${t.type === 'debt' ? 'debt' : ''}" style="${t.type==='payment' ? 'color:var(--green-darker)':''}">${t.type==='debt'?'+':'-'} ${formatCurrencyAmount(t.amount, t.currencyCode)}</div><div class="lc-sub">${statusBadge(Object.keys(bal).length ? 1 : 0)}</div></div></div>`;
+}).join("");
+}
+renderDashboard();
+// إعادة استخدام نفس دالة العرض الموجودة أعلاه عند وصول مزامنة حقيقية
+// من جهاز آخر (انظر app.js) — بلا أي منطق حساب أو تصميم جديد.
+// تستمر المزامنة في الخلفية؛ الصفحة تُحدَّث عند وصول الدفعات
+// من دون إظهار شاشة حجب أو نسبة تقدم للمستخدم.
+window.refreshCurrentPageData = function() {
+renderDashboard();
+};
+</script><script src="js/date-format.js?v=20261129-date-display-v1"></script></body></html>

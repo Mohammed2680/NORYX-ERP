@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. The sync cursor, restore state and API session must
+     never be restored from a device backup: a restored cursor makes a fresh
+     install skip every cloud event older than the backup. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="debtix_session.xml" />
+    <exclude domain="sharedpref" path="debtix_laravel_sync.xml" />
+    <exclude domain="sharedpref" path="noryx_printer_local.xml" />
+</full-backup-content>

@@ -1,0 +1,154 @@
+rules_version = '2';
+
+/*
+  ديوني - Firestore Security Rules
+  =================================
+  هذا الملف لم يكن موجوداً إطلاقاً في المشروع. بدونه، Firestore يعمل
+  افتراضياً إما بوضع "الاختبار" (allow read, write: if true — أي أن أي
+  شخص، مسجّل دخوله أو لا، يستطيع قراءة/تعديل/حذف بيانات أي مستخدم آخر
+  إن عرف أو خمّن الـ uid الخاص به) أو بوضع "الإنتاج المغلق تماماً" (أي
+  حظر كل شيء، فيتعطل التطبيق بالكامل). كلاهما خطأ. القواعد أدناه تطبّق
+  فعلياً ما كان موثّقاً فقط كتعليق في assets/js/sync.js دون أي تطبيق
+  حقيقي على مستوى الخادم.
+
+  ⚠️ مهم: وجود هذا الملف في المشروع لا يكفي وحده — يجب نشره فعلياً إلى
+  مشروع Firebase الخاص بك (debtix-web-b2ba1) عبر أحد الطريقتين التاليتين،
+  فهذه خطوة لا يمكن لي تنفيذها من بيئة المراجعة هذه:
+
+    1) عبر Firebase CLI (يتطلب Node.js مثبتاً على جهازك):
+         firebase deploy --only firestore:rules
+
+    2) يدوياً: افتح Firebase Console → مشروعك (debtix-web-b2ba1) →
+       Firestore Database → تبويب Rules → الصق محتوى هذا الملف بالكامل
+       → Publish.
+*/
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // مستند بيانات المستخدم الأساسي (shopName/email):
+    // لا يُسمح بالقراءة أو الكتابة إلا لصاحب الحساب نفسه، والتحقق هنا
+    // يقارن uid المسار مع uid الجلسة الموقّعة فعلياً من Firebase Auth —
+    // لا يمكن لمستخدم تمرير uid مختلف والوصول لبيانات غيره.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      // نسخة المزامنة السحابية (users/{uid}/sync/snapshot). عمداً
+      // مقتصرة على مسار "sync/**" فقط، وليست wildcard عامة تغطي كل ما
+      // تحت users/{uid} — لأن Firestore Security Rules تُقيَّم بمنطق
+      // OR: إن طابقت أكثر من قاعدة نفس المسار، يُسمح بالطلب إذا سمحت
+      // به أي واحدة منها (وليس "الأضيق يفوز"). لو بقيت هذه القاعدة
+      // wildcard عامة (كما كانت قبل إضافة إدارة الأجهزة)، لكانت تغطي
+      // أيضاً users/{uid}/devices/** وتمنح كتابة غير مقيَّدة هناك،
+      // فتُلغي فعلياً كل التحقق الإضافي في قاعدة devices/{deviceId}
+      // أدناه (تطابق deviceId، منع تعديل createdAt، إلخ). حصرها في
+      // "sync/**" فقط يمنع هذا التداخل تماماً.
+      match /sync/{document=**} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+
+      // Native-first per-record events. eventId is the document ID.
+      match /sync_events/{eventId} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow create: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.uid == uid
+          && request.resource.data.eventId == eventId
+          && request.resource.data.entityType is string
+          && request.resource.data.operation in ["CREATE", "UPDATE", "DELETE"]
+          && request.resource.data.recordSyncId is string
+          && request.resource.data.modifiedAt is int
+          && request.resource.data.originDeviceId is string
+          && request.resource.data.schemaVersion is int;
+        allow update: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.uid == uid
+          && request.resource.data.eventId == eventId
+          && request.resource.data.modifiedAt >= resource.data.modifiedAt;
+        allow delete: if false;
+      }
+
+      // Persistent notification inbox — one account, one durable history.
+      // The client may only read/create/update its own notifications; it
+      // cannot access another user's inbox or delete history accidentally.
+      match /notifications/{notificationId} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow create: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.eventId == notificationId
+          && request.resource.data.title is string
+          && request.resource.data.body is string
+          && request.resource.data.receivedAt is int
+          && request.resource.data.unread is bool;
+        allow update: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.eventId == notificationId
+          && request.resource.data.receivedAt == resource.data.receivedAt;
+        allow delete: if false;
+      }
+
+      // ============================================================
+      // Device Management — users/{uid}/devices/{deviceId}
+      // ============================================================
+      // لا تتداخل هذه القاعدة مع أي قاعدة أعمّ (انظر الملاحظة أعلى
+      // "sync/**")، لذا فإن هذا التحقق هو المطبَّق فعلياً ولا يمكن
+      // تجاوزه عبر مسار آخر مطابق ضمن هذا الملف.
+      //
+      // ⚠️ حد معروف ومقصود (Tier 1 بدون Backend): هذه القواعد تمنع أي
+      // مستخدم آخر (uid مختلف) من الوصول لأجهزة هذا الحساب، وتمنع
+      // التلاعب ببنية المستندات (deviceId/createdAt). لكنها لا تستطيع
+      // تمييز "أي جهاز" يرسل الطلب فعلياً (Firestore Auth لا يحمل هوية
+      // جهاز) — لذا لا يمكنها وحدها منع جهاز مُعطَّل من الاستمرار في
+      // القراءة/الكتابة إن كان تطبيقه متجاوِزاً عمداً لفحص الحالة في
+      // devices.js. الإنفاذ الفعلي لحالة "معطّل" يتم على مستوى العميل
+      // (devices.js) كما هو موثّق في تقرير التدقيق. إنفاذ صارم على
+      // مستوى الخادم يتطلب Cloud Function (خارج نطاق هذه المرحلة
+      // بقرار صريح من صاحب المشروع).
+      match /deviceControl/meta {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.primaryDeviceId is string
+          && request.resource.data.primaryDeviceId.size() > 0
+          && request.resource.data.createdAt is timestamp;
+        allow update, delete: if false;
+      }
+
+      match /devices/{deviceId} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+
+        // The document key is the logical device identity. Registration is
+        // idempotent and the first device is primary; later devices are
+        // secondary. The control document is immutable after creation.
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.deviceId == deviceId
+          && request.resource.data.status == "active"
+          && request.resource.data.role in ["primary", "secondary"]
+          && request.resource.data.createdAt is timestamp
+          && ((request.resource.data.role == "primary"
+               && !exists(/databases/$(database)/documents/users/$(uid)/deviceControl/meta)
+               && getAfter(/databases/$(database)/documents/users/$(uid)/deviceControl/meta).data.primaryDeviceId == deviceId)
+              || (request.resource.data.role == "secondary"
+               && exists(/databases/$(database)/documents/users/$(uid)/deviceControl/meta)));
+
+        // Clients may refresh descriptive/last-seen fields only. Role,
+        // status, identity, and creation time are server-owned.
+        allow update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.deviceId == resource.data.deviceId
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.status == resource.data.status
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(["deviceName", "platform", "appVersion", "lastSeenAt", "lastActiveAt"]);
+
+        // Status changes and removal require a privileged backend flow.
+        allow delete: if false;
+      }
+    }
+
+    // أي مسار آخر غير متوقع: مرفوض افتراضياً (Deny by default) بدل
+    // الاعتماد على قاعدة عامة قد تُنسى تحديثها لاحقاً.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

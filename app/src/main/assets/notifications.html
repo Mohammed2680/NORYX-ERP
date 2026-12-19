@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><script src="js/i18n.js"></script><script src="js/legacy-en-extra.js?v=20261013-language-filters-v2"></script><script src="js/theme-bootstrap.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>الإشعارات - نوريكس</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B2A5B"><link rel="stylesheet" href="vendor/bootstrap.rtl.min.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/notifications.css?v=20261012-icons19"><link rel="stylesheet" href="css/date-format.css?v=20261012-native-date"></head><body class="notifications-screen"><header class="topbar notif-topbar"><button class="notif-back" type="button" aria-label="رجوع" title="رجوع" onclick="history.back()"><i class="fa-solid fa-arrow-right"></i></button><div class="notif-heading">صندوق الإشعارات</div><button class="notif-refresh" id="refreshNotifications" type="button" aria-label="تحديث الإشعارات" title="تحديث"><img src="icons/svg/refresh.svg" alt="" aria-hidden="true"></button></header><main class="container-app notifications-page"><section class="notif-hero" aria-labelledby="notifHeroTitle"><div class="notif-hero-content"><div class="notif-hero-copy"><div class="notif-eyebrow"><i class="fa-solid fa-bell"></i><span>مركز التنبيهات</span></div><h1 class="notif-hero-title" id="notifHeroTitle">كل جديد، في مكان واحد</h1><p class="notif-hero-subtitle">إشعارات حسابك محفوظة لتعود إليها وقتما تشاء</p></div><div class="notif-count" aria-label="عدد الإشعارات"><strong id="notificationCount">0</strong><span>إشعار</span></div></div></section><section class="notif-toolbar" aria-label="البحث والتصفية"><label class="notif-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="notificationSearch" type="search" placeholder="ابحث في الإشعارات..." autocomplete="off" aria-label="ابحث في الإشعارات"></label><div class="notif-filters" role="group" aria-label="تصفية الإشعارات"><button class="notif-filter active" type="button" data-filter="all" aria-pressed="true">الكل <span class="filter-count" id="countAll">0</span></button><button class="notif-filter" type="button" data-filter="due" aria-pressed="false"><img class="notif-inline-svg" src="icons/svg/payment-due.svg" alt="" aria-hidden="true"> مواعيد السداد <span class="filter-count" id="countDue">0</span></button><button class="notif-filter" type="button" data-filter="late" aria-pressed="false"><i class="fa-solid fa-triangle-exclamation"></i> متأخرة <span class="filter-count" id="countLate">0</span></button><button class="notif-filter" type="button" data-filter="firebase" aria-pressed="false"><img class="notif-inline-svg" src="icons/svg/firebase-message.svg" alt="" aria-hidden="true"> رسائل المطور <span class="filter-count" id="countFirebase">0</span></button><button class="notif-filter" type="button" data-filter="other" aria-pressed="false">أخرى <span class="filter-count" id="countOther">0</span></button></div></section><section aria-labelledby="notificationListTitle"><div class="notif-list-head"><h2 class="notif-list-title" id="notificationListTitle">أحدث الإشعارات</h2><span class="notif-list-meta" id="notificationListMeta"></span></div><div id="notificationList" aria-live="polite"></div></section></main><script src="vendor/sweetalert2.all.min.js"></script><script src="js/app.js?v=20261129-display-format-v5-amount-first-time-meridiem"></script><script src="js/input-protection.js?v=20261213-file-input-guard-v1"></script><script src="js/daily-usage.js"></script><script src="js/android-navigation.js"></script><script src="js/icons.js"></script><script src="js/android-bridge.js"></script><script>
+Auth.requireAuth();
+let notificationItems = [];
+let activeNotificationFilter = "all";
+function notificationCategory(item) {
+const kind = String(item.kind || "").toLowerCase();
+if (["due", "payment_due", "payment-due"].includes(kind)) return "due";
+if (["late", "overdue", "overdue_debt"].includes(kind)) return "late";
+const developerMessageKinds = [
+"notification", "fcm", "firebase", "firebase_message", "firebase-message", "firebase_notification", "firebase-notification",
+"fcm_message", "fcm-message", "developer", "developer_message", "developer-message", "developermessage",
+"developer_notification", "developer-notification", "announcement", "admin_message", "admin-message", "message", "push", "push_notification"
+];
+if (developerMessageKinds.includes(kind) || kind.startsWith("firebase_") || kind.startsWith("firebase-") || kind.startsWith("fcm_") || kind.startsWith("fcm-")) return "firebase";
+return "other";
+}
+function notificationTime(value) {
+const timestamp = Number(value);
+return Number.isFinite(timestamp) && timestamp > 0 ? timeAgo(timestamp) : "";
+}
+function notificationsInEnglish() {
+return (window.I18N && window.I18N.lang === "en") || document.documentElement.lang === "en";
+}
+function localizedNotificationCopy(item, category) {
+const title = String(item.title || "");
+const body = String(item.body || "");
+if (!notificationsInEnglish() || (category !== "due" && category !== "late")) return { title, body };
+if (category === "due") {
+const name = body.replace(/^حان تاريخ موعد السداد دين\s*/, "").trim();
+return {
+title: title === "موعد السداد اليوم" ? "Payment due today" : title,
+body: name && name !== body ? `Payment is due today for ${name}` : body
+};
+}
+const name = body.replace(/^مرّ شهر دون سداد دين\s*/, "").trim();
+return {
+title: title === "دين متأخر" ? "Overdue debt" : title,
+body: name && name !== body ? `A debt for ${name} has been unpaid for a month` : body
+};
+}
+function dayLabel(value) {
+const timestamp = Number(value);
+if (!Number.isFinite(timestamp) || timestamp <= 0) return "أخرى";
+const date = new Date(timestamp);
+const today = new Date();
+const yesterday = new Date(); yesterday.setDate(today.getDate() - 1);
+if (date.toDateString() === today.toDateString()) return "اليوم";
+if (date.toDateString() === yesterday.toDateString()) return "أمس";
+return date.toLocaleDateString("ar", { year: "numeric", month: "long", day: "numeric", numberingSystem: "latn" });
+}
+function notificationPresentation(category) {
+if (category === "due") return { svg: "icons/svg/payment-due.svg", label: notificationsInEnglish() ? "Payment due" : "موعد سداد" };
+if (category === "late") return { icon: "fa-triangle-exclamation", label: notificationsInEnglish() ? "Overdue alert" : "تنبيه متأخر" };
+if (category === "firebase") return { svg: "icons/svg/firebase-message.svg", label: "رسالة من المطور" };
+return { icon: "fa-bell", label: "إشعار" };
+}
+function notificationItem(item, index) {
+const category = notificationCategory(item);
+const presentation = notificationPresentation(category);
+const iconMarkup = presentation.svg ? `<img class="notif-svg-icon" src="${presentation.svg}" alt="" aria-hidden="true">` : `<i class="fa-solid ${presentation.icon}"></i>`;
+const copy = localizedNotificationCopy(item, category);
+const title = escapeHtml(copy.title || (notificationsInEnglish() ? "Noryx" : "نوريكس"));
+const body = escapeHtml(copy.body || "");
+const receivedAt = escapeHtml(notificationTime(item.receivedAt));
+const deleteLabel = notificationsInEnglish() ? "Delete" : "حذف";
+const deleteAction = `<button type="button" class="notif-delete-action" data-delete-notification="${index}" aria-label="${notificationsInEnglish() ? "Delete notification" : "حذف الإشعار"}"><span>${deleteLabel}</span><img src="icons/svg/trash-notification.svg" alt="" aria-hidden="true"></button>`;
+const canSendWhatsapp = (category === "due" || category === "late") &&
+Boolean(String(item.whatsappPhone || "").trim()) && Boolean(String(item.whatsappText || "").trim());
+const whatsappAction = canSendWhatsapp
+? `<button type="button" class="notification-whatsapp-action" data-notification-index="${index}" aria-label="إرسال عبر واتساب"><i class="fa-brands fa-whatsapp"></i><span>إرسال عبر واتساب</span></button>`
+: "";
+return `<article class="notif-card type-${category}" data-notification-index="${index}"><div class="notif-card-icon" aria-hidden="true">${iconMarkup}</div><div class="notif-card-main"><div class="notif-card-head"><strong class="notif-card-title">${title}</strong><div class="notif-card-meta"><time class="notif-card-time">${receivedAt}</time></div></div><p class="notif-card-body">${body}</p><div class="notif-card-footer"><span class="notif-type-label">${iconMarkup}${presentation.label}</span>${deleteAction}</div>${whatsappAction}</div></article>`;
+}
+function trackDeveloperNotificationEvent(item, event) {
+const id = Number(item && item.developerNotificationId);
+if (!Number.isInteger(id) || id <= 0 || !window.Android || typeof Android.trackDeveloperNotificationEvent !== "function") return;
+try { Android.trackDeveloperNotificationEvent(String(id), event); } catch (_) {}
+}
+function sendNotificationViaWhatsapp(index, button) {
+const item = notificationItems[index];
+if (!item || !String(item.whatsappPhone || "").trim() || !String(item.whatsappText || "").trim()) return;
+if (!window.Android || typeof Android.openWhatsappFromNotification !== "function") return;
+button.disabled = true;
+try { Android.openWhatsappFromNotification(String(item.whatsappPhone), String(item.whatsappText)); }
+catch (_) { button.disabled = false; }
+}
+function updateFilterCounts() {
+const counts = { all: notificationItems.length, due: 0, late: 0, firebase: 0, other: 0 };
+notificationItems.forEach((item) => counts[notificationCategory(item)]++);
+document.getElementById("notificationCount").textContent = String(counts.all);
+document.getElementById("countAll").textContent = String(counts.all);
+document.getElementById("countDue").textContent = String(counts.due);
+document.getElementById("countLate").textContent = String(counts.late);
+document.getElementById("countFirebase").textContent = String(counts.firebase);
+document.getElementById("countOther").textContent = String(counts.other);
+}
+function renderNotificationList() {
+const query = String(document.getElementById("notificationSearch").value || "").trim().toLocaleLowerCase("ar");
+const filtered = notificationItems.map((item, index) => ({ item, index }))
+.filter(({ item }) => activeNotificationFilter === "all" || notificationCategory(item) === activeNotificationFilter)
+.filter(({ item }) => !query || `${item.title || ""} ${item.body || ""}`.toLocaleLowerCase("ar").includes(query));
+const list = document.getElementById("notificationList");
+document.getElementById("notificationListMeta").textContent = filtered.length ? `${filtered.length} معروض` : "";
+if (!filtered.length) {
+const isEmptyInbox = notificationItems.length === 0;
+list.innerHTML = `<div class="notif-empty"><div class="notif-empty-icon"><i class="fa-solid ${isEmptyInbox ? "fa-bell" : "fa-filter"}"></i></div><h3>${isEmptyInbox ? "صندوقك هادئ الآن" : "لم نعثر على إشعارات"}</h3><p>${isEmptyInbox ? "عندما يصلك إشعار جديد، ستجده محفوظًا هنا للرجوع إليه." : "جرّب كلمة بحث أخرى أو اختر تصفية مختلفة."}</p></div>`;
+return;
+}
+let previousDay = "";
+const html = filtered.map(({ item, index }) => {
+const label = dayLabel(item.receivedAt);
+const heading = label !== previousDay ? `<div class="notif-day-label">${escapeHtml(label)}</div>` : "";
+previousDay = label;
+return heading + notificationItem(item, index);
+}).join("");
+list.innerHTML = html;
+list.querySelectorAll(".notif-card[data-notification-index]").forEach((card) => {
+const index = Number(card.dataset.notificationIndex);
+trackDeveloperNotificationEvent(notificationItems[index], "viewed");
+card.addEventListener("click", (event) => {
+if (event.target.closest("button")) return;
+trackDeveloperNotificationEvent(notificationItems[index], "clicked");
+});
+});
+list.querySelectorAll("[data-delete-notification]").forEach((button) => {
+button.addEventListener("click", (event) => {
+event.stopPropagation();
+const index = Number(button.dataset.deleteNotification);
+const item = notificationItems[index];
+if (!item) return;
+const id = String(item.remoteEventId || item.id || "");
+let deleted = false;
+try { deleted = Boolean(window.Android && typeof Android.deleteNotification === "function" && Android.deleteNotification(id)); } catch (_) {}
+if (!deleted) {
+if (window.Android && typeof Android.deleteNotification === "function") {
+toast("error", notificationsInEnglish() ? "Could not delete notification" : "تعذر حذف الإشعار");
+return;
+}
+notificationItems.splice(index, 1);
+updateFilterCounts();
+renderNotificationList();
+} else {
+loadNotificationInbox();
+}
+toast("success", notificationsInEnglish() ? "Notification deleted" : "تم حذف الإشعار");
+});
+});
+list.querySelectorAll("button.notification-whatsapp-action").forEach((button) => {
+button.addEventListener("click", (event) => {
+event.stopPropagation();
+sendNotificationViaWhatsapp(Number(button.dataset.notificationIndex), button);
+});
+});
+}
+function loadNotificationInbox() {
+try {
+const raw = window.Android && typeof Android.getNotificationInbox === "function" ? Android.getNotificationInbox() : "[]";
+notificationItems = JSON.parse(raw || "[]");
+if (!Array.isArray(notificationItems)) notificationItems = [];
+} catch (_) { notificationItems = []; }
+notificationItems.sort((a, b) => Number(b.receivedAt || 0) - Number(a.receivedAt || 0));
+updateFilterCounts();
+renderNotificationList();
+try { if (window.Android && typeof Android.markNotificationsRead === "function") Android.markNotificationsRead(); } catch (_) {}
+}
+document.querySelectorAll(".notif-filter").forEach((button) => {
+button.addEventListener("click", () => {
+activeNotificationFilter = button.dataset.filter || "all";
+document.querySelectorAll(".notif-filter").forEach((item) => {
+const active = item === button;
+item.classList.toggle("active", active);
+item.setAttribute("aria-pressed", String(active));
+});
+renderNotificationList();
+});
+});
+document.getElementById("notificationSearch").addEventListener("input", renderNotificationList);
+document.getElementById("refreshNotifications").addEventListener("click", loadNotificationInbox);
+window.refreshNotificationInbox = loadNotificationInbox;
+loadNotificationInbox();
+</script><script src="js/date-format.js?v=20261129-date-display-v1"></script></body></html>

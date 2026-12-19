@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ملفات المشاركة المؤقتة (الفواتير المصدّرة PDF/PNG/Word) -->
+    <cache-path name="shared" path="shared/"/>
+
+    <!-- مجلد التنزيلات العام (للأجهزة الأقدم من Android 10) -->
+    <external-path name="downloads" path="Download/"/>
+
+</paths>
